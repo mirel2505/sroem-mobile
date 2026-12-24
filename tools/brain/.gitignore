@@ -1,0 +1,4 @@
+node_modules/
+workspace/
+logs/
+brain.config.json

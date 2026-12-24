@@ -1,0 +1,17 @@
+{
+  "url": "http://127.0.0.1:8765",
+  "token": "paste from the app: Bot -> LLM commander -> Copy pairing",
+  "provider": "claude,codex,opencode,anthropic",
+  "goal": "",
+  "pollMs": 4000,
+  "policy": { "reviewMin": 15, "cooldownS": 30, "handsS": 6 },
+  "providers": {
+    "claude": { "type": "acp", "command": "npx", "args": ["-y", "@zed-industries/claude-code-acp"] },
+    "codex": { "type": "acp", "command": "npx", "args": ["-y", "@zed-industries/codex-acp"] },
+    "opencode": { "type": "acp", "command": "opencode", "args": ["acp"] },
+    "gemini": { "type": "acp", "command": "npx", "args": ["-y", "@google/gemini-cli", "--experimental-acp"] },
+    "anthropic": { "type": "anthropic", "model": "claude-sonnet-5-5", "apiKeyEnv": "ANTHROPIC_API_KEY" },
+    "openrouter": { "type": "openai", "baseUrl": "https://openrouter.ai/api/v1", "model": "set-a-model-id", "apiKeyEnv": "OPENROUTER_API_KEY" },
+    "local": { "type": "openai", "baseUrl": "http://127.0.0.1:11434/v1", "model": "set-a-model-id", "apiKey": "none" }
+  }
+}

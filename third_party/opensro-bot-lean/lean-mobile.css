@@ -1,0 +1,120 @@
+/* Mobile fork: NIX inside the OpenSRO Mobile app (touch, small landscape screens).
+   Applied only when the app injects NIX (UI.mobile, the host gets the "mobile" class); desktop NIX is unchanged.
+   The window becomes a full-height sheet docked to the right edge with finger-sized controls. */
+
+/* ---- the sheet (not while minimised to the orb) ---- */
+:host(.mobile:not(.min)){
+  left:auto!important;right:env(safe-area-inset-right,0px)!important;top:0!important;bottom:0!important;
+  width:min(520px,62vw)!important;height:100%!important;max-height:none!important;
+  font:14px/1.35 Arial,Helvetica,sans-serif}
+:host(.mobile){-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+:host(.mobile) input,:host(.mobile) textarea{-webkit-user-select:text;user-select:text}
+:host(.mobile:not(.min)) .panel:not(.dialog){height:100%;display:flex;flex-direction:column;padding-bottom:6px;box-shadow:-8px 0 28px #000c}
+:host(.mobile:not(.min)) .panel:not(.dialog)>.body{flex:1 1 auto;min-height:0;margin:0 8px}
+
+/* ---- header: no dragging, desktop-only buttons hidden, a real close target ---- */
+:host(.mobile) header{height:44px;cursor:default;padding:0 52px 0 12px;justify-content:flex-start;gap:6px}
+:host(.mobile) header button.layout,:host(.mobile) header button.discord{display:none!important}
+:host(.mobile) header button.render-toggle{height:34px;width:auto;min-width:76px;font-size:13px}
+:host(.mobile) header button.fold{width:44px;min-width:44px;height:44px;right:2px;top:0;background-position:center;background-repeat:no-repeat;background-size:22px 22px}
+
+/* ---- buttons ---- */
+:host(.mobile) button{min-height:40px;height:auto;font-size:14px;padding:0 10px;touch-action:manipulation}
+:host(.mobile) header button.version{min-height:0;font-size:14px;padding:0}
+:host(.mobile) .row{gap:6px}
+:host(.mobile) .controls{gap:6px;padding:6px 0;flex-wrap:nowrap}
+:host(.mobile) .controls button{flex:1 1 auto;min-width:0;padding:0 6px}
+:host(.mobile) .controls button:first-child{flex:1.7 1 auto;min-height:48px;font-size:15px;font-weight:bold}
+:host(.mobile) .run-led{width:10px;height:10px;margin-top:-5px;left:8px}
+
+/* ---- page tabs: one swipeable row instead of three wrapped rows ---- */
+:host(.mobile) nav,:host(.mobile) .subtabs{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+  overscroll-behavior-x:contain;touch-action:pan-x;scroll-snap-type:x proximity}
+:host(.mobile) nav::-webkit-scrollbar,:host(.mobile) .subtabs::-webkit-scrollbar{display:none}
+:host(.mobile) nav{gap:4px;padding:4px 0 2px}
+:host(.mobile) nav button{flex:0 0 auto;min-width:auto;height:40px;line-height:40px;padding:0 14px;font-size:14px;scroll-snap-align:start}
+:host(.mobile) .subtabs{gap:4px;margin:0 0 8px}
+:host(.mobile) .subtabs button{flex:0 0 auto;min-width:auto;height:38px;line-height:38px;padding:0 12px;font-size:13px}
+
+/* ---- status blocks: compact, and gone when empty ---- */
+:host(.mobile) .status{min-height:0;padding:4px 4px 6px;font-size:13px}
+:host(.mobile) .waiting{height:auto;max-height:2lh;margin:2px 0;font-size:13px}
+:host(.mobile) .waiting:empty,:host(.mobile) .feedback:empty{display:none}
+:host(.mobile) .feedback{font-size:13px;padding:4px 4px 0}
+:host(.mobile) .update-note{font-size:13px}
+
+/* ---- one scrolling sheet: status and Start/Stop scroll away, the page tabs stay pinned on top.
+   On a ~410 px tall phone a separately scrolling pane would keep only ~120 px for the settings. ---- */
+:host(.mobile:not(.min)) .panel:not(.dialog)>.body{overflow-y:auto;overflow-x:hidden;touch-action:pan-y;
+  overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#796a48 transparent}
+:host(.mobile:not(.min)) .panel:not(.dialog)>.body::-webkit-scrollbar{width:5px}
+:host(.mobile:not(.min)) .panel:not(.dialog)>.body::-webkit-scrollbar-thumb{background:#796a48;border-radius:3px}
+:host(.mobile) .panel:not(.dialog) .pane{flex:none;min-height:0;overflow:visible;padding-top:6px}
+:host(.mobile) nav{position:sticky;top:0;z-index:3;background:#121612;box-shadow:0 8px 10px -8px #000}
+
+/* ---- settings rows ---- */
+:host(.mobile) fieldset{padding:32px 10px 8px;margin:0 0 10px}
+:host(.mobile) legend{font-size:14px;height:20px;line-height:20px;top:6px}
+:host(.mobile) .field{min-height:30px;margin:0;padding:2px 0;gap:12px;border-bottom:1px solid #ffffff12}
+:host(.mobile) .field:has(input,select,button){min-height:46px} /* only rows you can change need finger height */
+:host(.mobile) .field:last-child{border-bottom:0}
+:host(.mobile) .field>span{font-size:14px}
+:host(.mobile) .muted{font-size:13px}
+:host(.mobile) input:not([type=checkbox]),:host(.mobile) select{height:38px;font-size:15px;padding:0 8px}
+:host(.mobile) .field input[type=number]{width:72px}
+:host(.mobile) .field input[type=text]{width:min(220px,48%)}
+:host(.mobile) .field input.gold{width:140px}
+:host(.mobile) .field select{max-width:58%;min-width:120px}
+:host(.mobile) input[type=checkbox]{width:28px;height:28px;flex:0 0 28px;background-size:28px 28px}
+:host(.mobile) .stepper{display:inline-flex;align-items:center;gap:4px;flex:none}
+:host(.mobile) .stepper button{min-width:40px;width:40px;padding:0;font-size:18px}
+:host(.mobile) .item-row{min-height:40px}
+:host(.mobile) .item-row button.cell{height:32px;min-height:32px}
+:host(.mobile) .map-stage canvas{height:220px}
+:host(.mobile) .map-tools button{min-width:40px;height:36px;min-height:36px}
+
+/* ---- dialogs (session, notes, reports): full screen ---- */
+:host(.mobile) .panel.dialog{position:fixed!important;left:0!important;top:0!important;right:0!important;bottom:0!important;
+  width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;display:flex;flex-direction:column}
+:host(.mobile) .panel.dialog>.body{flex:1 1 auto;min-height:0;overflow:auto;touch-action:pan-y}
+
+/* ---- minimised orb: a bigger target ---- */
+:host(.mobile) .orb{transform:scale(1.2);transform-origin:center}
+
+/* Keep the emergency stop outside the scrolling body. */
+:host(.mobile:not(.min)) .panel:not(.dialog){background:#101a20;border-left:1px solid #42535a;color:#e4ecee}
+:host(.mobile) .main-header{background:#192931;border-bottom:1px solid #38515a;flex:none}
+:host(.mobile) .main-header strong{margin-right:auto;font-weight:bold;color:#efd394}
+:host(.mobile) .main-header button.emergency{background:#46262b;color:#ffcbc4;border:1px solid #ab5756;border-radius:7px;min-height:36px;font-weight:bold}
+:host(.mobile) :is(.controls,nav,.auto-card,.subtabs,.main-header) button:where(:not(.fold,.version,.layout,.emergency)){
+  background:#22333d;border:1px solid #41545d;border-radius:7px;color:#e5edf1;text-shadow:none;box-shadow:none}
+:host(.mobile) :is(nav,.subtabs) button[aria-selected=true]{
+  background:#433925;border-color:#d7ac60;color:#ffdea1;font-weight:bold}
+:host(.mobile) nav{background:#101a20;padding-bottom:5px}
+:host(.mobile) .controls button:first-child:not(.fold,.version,.layout,.emergency),
+:host(.mobile) .auto-card button:first-child{
+  color:#08221f;background:#7de1c9;border-color:#7de1c9;font-weight:bold;min-height:44px}
+:host(.mobile) .controls button.running:first-child{background:#ffb6a6;border-color:#ffb6a6;color:#341214}
+:host(.mobile) .status{background:none;color:#d6e5ed;line-height:1.35}
+:host(.mobile) .auto-card{background:#182b34;border:1px solid #37545f;border-radius:10px;padding:12px;margin-bottom:10px;color:#c2d4dc}
+:host(.mobile) .auto-card strong{display:block;color:#fff;font-size:16px;margin-bottom:4px}
+:host(.mobile) .auto-card .row{margin-top:10px}
+:host(.mobile) .auto-card button:first-child{flex:1}
+:host(.mobile) .auto-card button:disabled{opacity:.55}
+:host(.mobile) .feedback:not(:empty){position:sticky;bottom:0;z-index:4;background:#15262e;padding:8px;border-top:1px solid #45616b}
+:host(.mobile) :focus-visible{outline:2px solid #ffd895;outline-offset:-3px}
+@media(max-width:620px){:host(.mobile:not(.min)){width:min(440px,100vw)!important}}
+
+:host(.mobile) .panel:not(.dialog)::before{display:none}
+:host(.mobile) :is(nav,.subtabs) button[aria-selected=true]{border-image:none}
+:host(.mobile) :is(nav,.subtabs) button:active,:host(.mobile) .controls button:active{filter:brightness(1.25)}
+:host(.mobile) fieldset{background:#17252c;border:1px solid #3a505b;border-radius:9px}
+:host(.mobile) fieldset legend{color:#f3cf8c}
+:host(.mobile) fieldset .muted{color:#b8cbd4}
+:host(.mobile) .controls button{font-size:13px}
+@media(max-width:380px){
+  :host(.mobile) .main-header{gap:3px;padding-left:6px;padding-right:45px}
+  :host(.mobile) .main-header button.render-toggle{margin:0;min-width:68px;font-size:12px}
+  :host(.mobile) .main-header button.emergency{padding:0 6px;font-size:13px}
+  :host(.mobile) .controls button:first-child{flex:1 1 auto}
+}

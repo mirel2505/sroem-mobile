@@ -1,0 +1,10 @@
+{
+  "name": "opensro-brain",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "LLM commander for the OpenSRO mobile bot: ACP agents and raw endpoints drive the game through the app's local control API.",
+  "bin": { "opensro-brain": "./brain.mjs" },
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "dependencies": { "@agentclientprotocol/sdk": "^2.15.0" }
+}

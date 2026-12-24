@@ -1,0 +1,14 @@
+browser-test-profile/
+__pycache__/
+*.pyc
+node_modules/
+lean-*.png
+*.before-*.js
+*settings.json
+.env
+.env.*
+PLAN-auto-walk-to-hunting-spot.md
+live/.code
+live/worker/node_modules/
+live/worker/.code
+live/worker/.wrangler/

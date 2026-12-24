@@ -1,0 +1,20 @@
+.gradle/
+build/
+*/build/
+*/*/build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+*.hprof
+.DS_Store
+__pycache__/
+*.pyc
+*.apk
+
+# Release signing (never commit)
+keystore.properties
+*.jks
+*.keystore
+.nix-backups/
+.manager/
