@@ -58,10 +58,10 @@ class AndroidSettingsStore(context: Context) : SettingsStore {
     override fun load(): AppSettings {
         val defaults = AppSettings()
         val saved = prefs.getString(KEY_CUSTOM_URL, null) ?: defaults.customUrl
-        val migrated = prefs.getBoolean(KEY_ROOT_URL_MIGRATED, false)
+        val migrated = prefs.getBoolean(KEY_RO_DOMAIN_MIGRATED, false)
         val customUrl = migrateServerUrl(saved, migrated)
         if (!migrated) {
-            val edit = prefs.edit().putBoolean(KEY_ROOT_URL_MIGRATED, true)
+            val edit = prefs.edit().putBoolean(KEY_RO_DOMAIN_MIGRATED, true)
             if (customUrl != saved) edit.putString(KEY_CUSTOM_URL, customUrl)
             edit.apply()
         }
@@ -136,7 +136,7 @@ class AndroidSettingsStore(context: Context) : SettingsStore {
         const val KEY_LLM_TOKEN = "llm_token"
         const val KEY_SERVER_PRESET = "server_preset"
         const val KEY_CUSTOM_URL = "custom_url"
-        const val KEY_ROOT_URL_MIGRATED = "sroem_root_url_migrated"
+        const val KEY_RO_DOMAIN_MIGRATED = "sroem_ro_domain_migrated"
         const val KEY_ORIENTATION = "orientation_mode"
         const val KEY_IMMERSIVE = "immersive_mode"
         const val KEY_KEEP_SCREEN_ON = "keep_screen_on"
