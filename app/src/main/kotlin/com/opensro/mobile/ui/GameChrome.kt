@@ -146,6 +146,11 @@ fun BootScreen(progress: Int, botVersion: String?) {
                 fontWeight = FontWeight.Bold,
                 color = SroColors.TextPrimary,
             )
+            Text(
+                "Powered by OpenSRO",
+                style = MaterialTheme.typography.bodySmall,
+                color = SroColors.GoldPrimary,
+            )
             Spacer(Modifier.height(28.dp))
             LinearProgressIndicator(
                 progress = { progress.coerceIn(0, 100) / 100f },

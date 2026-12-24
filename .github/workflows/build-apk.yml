@@ -17,6 +17,7 @@ jobs:
     timeout-minutes: 35
     permissions:
       contents: write
+      issues: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,7 +27,7 @@ jobs:
           distribution: temurin
           java-version: '17'
       - name: Test and assemble
-        run: ./gradlew --no-daemon :app:testReleaseUnitTest :app:assembleRelease
+        run: ./gradlew --no-daemon :app:testDebugUnitTest :app:assembleRelease
       - name: Verify package and version
         run: |
           tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
@@ -74,4 +75,21 @@ jobs:
             gh release upload "$TAG" "$APK" --clobber
           else
             gh release create "$TAG" "$APK" --target "$GITHUB_SHA" --title "SroEM Mobile $TAG" --notes "Powered by OpenSRO · AGPL-3.0-or-later"
+          fi
+      - name: Report v0.1.0 delivery in issue 1
+        if: env.TAG == 'v0.1.0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url=$(gh release view "$TAG" --json assets --jq ".assets[] | select(.name == \"$APK\") | .url")
+          test -n "$url"
+          if ! gh api "repos/$GITHUB_REPOSITORY/issues/1/comments" --paginate --jq '.[].body' | grep -F '<!-- sroem-010-delivered -->'; then
+            gh issue comment 1 --body "<!-- sroem-010-delivered -->
+          **SroEM Mobile 0.1.0** · [Release](https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG) · [Descărcare APK]($url)
+
+          Link direct pentru site — $url
+
+          Modificări față de v2.10.7 — app/build.gradle.kts, AndroidManifest.xml, AppSettings.kt, AndroidPlatformBridge.kt, GameChrome.kt (atribuire), strings.xml, ic_launcher_background.xml, ic_launcher_foreground.xml, OpenSroSharedTest.kt, build-apk.yml, setup-signing.sh și documentația proiectului.
+
+          Semnătura APK a fost verificată în CI. Rămân de confirmat pe Xiaomi instalarea în paralel, loginul, jocul, schimbarea serverului și deschiderea din browser."
           fi
