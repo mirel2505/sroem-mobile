@@ -56,11 +56,11 @@ Aplicația NU se actualizează niciodată direct din repository-ul original — 
 **Procedura la o versiune nouă a originalului:** se aduce codul nou în repository (remote `upstream`), se rezolvă conflictele păstrând lista de mai sus, se rulează testele + build-ul, se semnează cu cheia noastră și se publică următoarea versiune SroEM.
 
 ## Comutarea pe domeniul nou — adresa finală a jocului: play.sroem.ro
-Site-ul stă la `sroem.ro`, **jocul la `play.sroem.ro`** (decizia lui Mirel, 24 dec noaptea, chatul 1). Versiunea 0.1.4 a apucat să iasă cu `https://sroem.ro` ca implicită — corecția intră în **0.1.5**:
+Site-ul stă la `sroem.ro`, **jocul la `play.sroem.ro`** (decizia lui Mirel, 24 dec noaptea, chatul 1). Versiunea 0.1.4 a apucat să iasă cu `https://sroem.ro` ca implicită — corecția iese direct ca **1.0.0** (prima versiune oficială; seria 0.1.x a fost de construcție):
 - Serverul implicit devine `https://play.sroem.ro` (https, fără port).
 - Migrare automată la prima pornire după update: adresele salvate `https://sroem.ro`, `https://sroem.ddns.net` (și cele mai vechi: `http://sroem.ddns.net:5180`, `https://sroem.ddns.net/play`) se înlocuiesc cu `https://play.sroem.ro`.
 - Deep link-ul `sroem://play` NU se schimbă (ține de schemă, nu de domeniu).
-- Versiune: 0.1.5 (versionCode 6), aceeași cheie, ambele asseturi în Release.
+- Versiune: **1.0.0** (versionCode 6), aceeași cheie, ambele asseturi în Release (`SroEM-Mobile-v1.0.0.apk` + copia fixă `SroEM-Mobile.apk`).
 
 ## Criterii de acceptare
 - APK-ul se instalează pe Xiaomi 14T Pro, alături de aplicația originală.
