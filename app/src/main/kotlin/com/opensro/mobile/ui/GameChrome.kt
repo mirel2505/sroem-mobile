@@ -141,13 +141,13 @@ fun BootScreen(progress: Int, botVersion: String?) {
                 letterSpacing = 6.sp,
             )
             Text(
-                "OpenSRO",
+                "SroEM",
                 fontSize = 40.sp,
                 fontWeight = FontWeight.Bold,
                 color = SroColors.TextPrimary,
             )
             Text(
-                "Powered by OpenSRO",
+                "Thank you, OpenSRO, for the open-source engine!",
                 style = MaterialTheme.typography.bodySmall,
                 color = SroColors.GoldPrimary,
             )

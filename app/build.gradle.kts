@@ -13,8 +13,8 @@ android {
         applicationId = "com.sroem.mobile"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
     }
 
     // Optional real release key: create keystore.properties (gitignored) at the repo root with
