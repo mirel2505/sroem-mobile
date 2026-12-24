@@ -681,6 +681,13 @@ private fun SystemPage(model: GameModel) {
 
     PageTitle("System", "OpenSRO Mobile $appVersion")
 
+    val updates = (androidx.activity.compose.LocalActivity.current as? com.opensro.mobile.RealGameActivity)?.updater
+    if (updates != null) {
+        FilledTonalButton(onClick = { updates.check() }, enabled = !updates.busy) {
+            Text("Verifică actualizări")
+        }
+    }
+
     LlmCommanderGroup(model)
 
     SettingsGroup("Bot") {

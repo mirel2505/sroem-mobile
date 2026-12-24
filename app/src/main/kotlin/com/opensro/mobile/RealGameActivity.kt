@@ -55,6 +55,7 @@ import java.io.InputStream
  * injected and a native control panel.
  */
 class RealGameActivity : ComponentActivity() {
+    internal val updater by lazy { androidx.lifecycle.ViewModelProvider(this)[ReleaseUpdater::class.java] }
     private lateinit var model: GameModel
     private var controller: GameWebViewActions? = null
     private var backHandler: (() -> Boolean)? = null
@@ -130,6 +131,7 @@ class RealGameActivity : ComponentActivity() {
         )
 
         setContent {
+            UpdatePrompt(updater, inPip)
             GameScreen(
                 model = model,
                 host = host,
