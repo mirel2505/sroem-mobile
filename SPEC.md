@@ -1,0 +1,38 @@
+# SroEM Mobile — sarcină de lucru (v1)
+
+## Ce este
+Aplicație Android pentru serverul de joc **SroEM** (Silkroad Online pe motorul OpenSRO, Cap 90).
+Jocul rulează în browser (WebGPU); aplicația îl împachetează cu controale touch și un panou de control nativ.
+
+## Baza de cod (nu porni de la zero)
+- Fork/import din aplicația comunității: https://github.com/Eslamasabry/opensro-mobile
+  (Android, Kotlin/Jetpack Compose, WebView peste clientul web OpenSRO, bot NIX integrat, panou de control nativ, gamepad, PiP, pauză desenare pentru baterie; release verificat: v2.10.7)
+- Importă codul ei în acest repository (`mirel2505/sroem-mobile`), cu istoricul și licența ei.
+- Licență: **AGPL-3.0-or-later** — păstrează LICENSE, THIRD_PARTY_NOTICES și mențiunea **„Powered by OpenSRO"** pe ecranul de încărcare. Botul NIX inclus e GPL-2.0-or-later.
+
+## Schimbările cerute pentru v1 (doar acestea)
+1. **Nume aplicație:** „SroEM Mobile" (app label).
+2. **applicationId nou:** `com.sroem.mobile` — aplicația trebuie să se instaleze **alături** de original, fără să-l înlocuiască.
+3. **Server implicit:** la prima pornire, presetul de server e **Custom Server** cu adresa deja completată:
+   `http://sroem.ddns.net:5180`
+   (În codul de bază: `AppSettings.kt` → `ServerPreset.CUSTOM`, `customUrl`; implicit aplicația pornește pe „Play OpenSRO" — asta se schimbă.)
+   Adresa rămâne modificabilă de utilizator din panou (pagina **Server**), ca acum.
+   Nu e nevoie de logică cu două adrese: numele DNS merge și pe Wi-Fi acasă, și pe date mobile.
+4. **Iconiță:** icon adaptive simplu — fundal închis, litera „S" aurie (stilul logo-ului SroEM de pe site).
+5. **Versiune:** versionName `0.1.0`, versionCode `1`.
+
+## Ce NU se schimbă
+- Logica jocului, botul NIX, panoul de control și modul lui de deschidere (liniuța de pe marginea stângă a ecranului) rămân exact ca în baza de cod.
+- Macro există deja în joc (fereastra Experimental) — nu se construiește altul.
+- Fără funcții noi în v1.
+
+## Livrare
+- Adaugă un workflow GitHub Actions „Build APK" (manual, `workflow_dispatch`, și la push pe `main`) care construiește APK-ul de release și îl publică ca artefact + atașat la un GitHub Release.
+- Numele fișierului APK trebuie să conțină versiunea: `SroEM-Mobile-v0.1.0.apk`.
+- La final, în issue-ul de lucru: linkul la Release/APK + lista scurtă a fișierelor schimbate față de baza de cod.
+
+## Criterii de acceptare
+- APK-ul se instalează pe Xiaomi 14T Pro, alături de aplicația originală.
+- La prima pornire se deschide direct serverul SroEM (nu opensro.online).
+- Login cu contul de test `m/m`, jocul se încarcă și se poate juca.
+- Adresa serverului se poate schimba în continuare din panou (Server → Custom Server).
