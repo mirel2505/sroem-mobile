@@ -18,7 +18,7 @@ Jocul rulează în browser (WebGPU); aplicația îl împachetează cu controale 
    (În codul de bază: `AppSettings.kt` → `ServerPreset.CUSTOM`, `customUrl`; implicit aplicația pornește pe „Play OpenSRO" — asta se schimbă.)
    Adresa rămâne modificabilă de utilizator din panou (pagina **Server**), ca acum.
    Nu e nevoie de logică cu două adrese: numele DNS merge și pe Wi-Fi acasă, și pe date mobile.
-4. **Iconiță:** icon adaptive simplu — fundal închis, litera „S" aurie (stilul logo-ului SroEM de pe site).
+4. **Iconiță:** icon adaptive — monograma **„EM"** cu litere aurii în stil Silkroad (ca logo-ul SroEM de pe site), pe fundal închis.
 5. **Versiune:** versionName `0.1.0`, versionCode `1`.
 
 ## Ce NU se schimbă
