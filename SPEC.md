@@ -55,8 +55,8 @@ Aplicația NU se actualizează niciodată direct din repository-ul original — 
 
 **Procedura la o versiune nouă a originalului:** se aduce codul nou în repository (remote `upstream`), se rezolvă conflictele păstrând lista de mai sus, se rulează testele + build-ul, se semnează cu cheia noastră și se publică următoarea versiune SroEM.
 
-## PREGĂTIT, NEAPLICAT — comutarea pe domeniul nou (sroem.ro)
-**NU se aplică încă.** Se activează doar la anunțul de comutare (când VPS-ul e probat cap-coadă). Până atunci adresa activă rămâne `https://sroem.ddns.net`.
+## Comutarea pe domeniul nou (sroem.ro) — ACTIVATĂ (24 dec seara, cuvântul lui Mirel în chatul 1)
+Se aplică acum, ca versiunea următoare (0.1.4).
 - Serverul implicit devine `https://sroem.ro` (rădăcină, https, fără port).
 - Migrare automată la prima pornire după update: adresele salvate `https://sroem.ddns.net` (și cele mai vechi: `http://sroem.ddns.net:5180`, `https://sroem.ddns.net/play`) se înlocuiesc cu `https://sroem.ro`.
 - Deep link-ul `sroem://play` NU se schimbă (ține de schemă, nu de domeniu).
