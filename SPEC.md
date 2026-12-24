@@ -14,7 +14,8 @@ Jocul rulează în browser (WebGPU); aplicația îl împachetează cu controale 
 1. **Nume aplicație:** „SroEM Mobile" (app label).
 2. **applicationId nou:** `com.sroem.mobile` — aplicația trebuie să se instaleze **alături** de original, fără să-l înlocuiască.
 3. **Server implicit:** la prima pornire, presetul de server e **Custom Server** cu adresa deja completată:
-   `http://sroem.ddns.net:5180`
+   `https://sroem.ddns.net`
+   (Adresa finală din v0.1.1: https pe portul standard, fără `:5180` — pe http simplu browserul/WebView-ul bloca grafica jocului, context nesigur. Vechea adresă `http://sroem.ddns.net:5180` nu se mai folosește ca implicită.)
    (În codul de bază: `AppSettings.kt` → `ServerPreset.CUSTOM`, `customUrl`; implicit aplicația pornește pe „Play OpenSRO" — asta se schimbă.)
    Adresa rămâne modificabilă de utilizator din panou (pagina **Server**), ca acum.
    Nu e nevoie de logică cu două adrese: numele DNS merge și pe Wi-Fi acasă, și pe date mobile.
@@ -37,6 +38,7 @@ Jocul rulează în browser (WebGPU); aplicația îl împachetează cu controale 
 ## v0.1.1 — branding (după proba v0.1.0)
 - În ecranul de pornire al aplicației (`GameChrome.kt`, `BootScreen`): titlul mare „OpenSRO" devine **„SroEM"**, iar rândul mic de sub el, „Powered by OpenSRO", devine mesajul de mulțumire **„Thank you, OpenSRO, for the open-source engine!"**. Creditul către OpenSRO rămâne vizibil pe ecranul de încărcare (obligația licenței AGPL) — doar formularea e de mulțumire. Restul ecranului rămâne identic.
 - Mențiunea „Powered by OpenSRO" din joc (clientul web, separat de aplicație) nu se atinge aici.
+- **Adresa jocului (nouă, obligatoriu în 0.1.1):** serverul implicit devine `https://sroem.ddns.net` (fără `:5180`). Dacă utilizatorul are deja salvată vechea adresă `http://sroem.ddns.net:5180` dintr-o versiune anterioară, aplicația o migrează automat la noua adresă la prima pornire după update.
 - **Auto-update:** la pornire, aplicația verifică o singură dată ultima versiune (`https://api.github.com/repos/mirel2505/sroem-mobile/releases/latest`, câmpul `tag_name`) și o compară cu versiunea instalată. Dacă e mai nouă: dialog cu versiunea nouă și butoanele „Actualizează" / „Mai târziu". „Actualizează" descarcă APK-ul de pe linkul permanent (`.../releases/latest/download/SroEM-Mobile.apk`) și deschide instalatorul Android (permisiunea `REQUEST_INSTALL_PACKAGES`); confirmarea instalării o dă utilizatorul în fereastra de sistem — complet silențios nu permite Android în afara Play Store. Verificarea e silențioasă când nu e nimic nou sau nu e net. În plus, un buton „Verifică actualizări" în panou, pagina System. Fără serviciu de fundal, fără verificări repetate.
 - Versiune: versionName `0.1.1`, versionCode `2`. Semnare cu aceeași cheie; Release nou cu ambele asseturi (`SroEM-Mobile-v0.1.1.apk` + copia fixă `SroEM-Mobile.apk`), ca linkul permanent să ducă la noua versiune.
 
