@@ -1,3 +1,9 @@
+# SroEM Mobile — main, HTTPS root correction pending release
+
+[Source 654f61c](https://github.com/mirel2505/sroem-mobile/commit/654f61c3096db8955c1d61fa09198b80295e3c4d) sets Custom Server to https://sroem.ddns.net. A new one-time preference migrates the former HTTP port 5180 and HTTPS /play addresses even after the 0.1.2 migration. Other addresses and later user edits remain unchanged.
+
+Reviewed the three-file diff and updated regression cases. Tests and build pending. Published v0.1.2 still points to /play. The release workflow and updater require a higher version for distribution. Next step is to confirm the new number, build, verify both assets and confirm in #1.
+
 # SroEM Mobile 0.1.2 — main
 
 Published [v0.1.2](https://github.com/mirel2505/sroem-mobile/releases/tag/v0.1.2) at e7f34329293cd0e56da5ee443c5bfec1aebf136f on 2026-12-24. [Build and tests](https://github.com/mirel2505/sroem-mobile/actions/runs/51568671341) · [Issue #1](https://github.com/mirel2505/sroem-mobile/issues/1#issuecomment-8030336147) · [Permanent download](https://github.com/mirel2505/sroem-mobile/releases/latest/download/SroEM-Mobile.apk)
