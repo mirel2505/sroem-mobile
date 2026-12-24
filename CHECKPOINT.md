@@ -1,8 +1,12 @@
-# SroEM Mobile — main, HTTPS root correction pending release
+# SroEM Mobile 0.1.3 — main
 
-[Source 654f61c](https://github.com/mirel2505/sroem-mobile/commit/654f61c3096db8955c1d61fa09198b80295e3c4d) sets Custom Server to https://sroem.ddns.net. A new one-time preference migrates the former HTTP port 5180 and HTTPS /play addresses even after the 0.1.2 migration. Other addresses and later user edits remain unchanged.
+Published [v0.1.3](https://github.com/mirel2505/sroem-mobile/releases/tag/v0.1.3) at db44330d34eb40630a0c17cb9d99ce58338deec5 on 2026-12-24. [Build and tests](https://github.com/mirel2505/sroem-mobile/actions/runs/51571847565) · [Issue #1](https://github.com/mirel2505/sroem-mobile/issues/1#issuecomment-8030880252) · [Permanent download](https://github.com/mirel2505/sroem-mobile/releases/latest/download/SroEM-Mobile.apk)
 
-Reviewed the three-file diff and updated regression cases. Tests and build pending. Published v0.1.2 still points to /play. The release workflow and updater require a higher version for distribution. Next step is to confirm the new number, build, verify both assets and confirm in #1.
+Default Custom Server is https://sroem.ddns.net. A separate one-time preference migrates HTTP port 5180 and HTTPS /play (including optional trailing slashes) even after v0.1.2 migration. Other addresses and subsequent edits are preserved.
+
+Unit tests for defaults and migration, release assembly and package checks passed for com.sroem.mobile 0.1.3 (4). APK v2/v3 signatures verified with the same certificate as 0.1.2. Both download URLs returned HTTP 200 and identical bytes. SHA-256 `895c6c3aeea119266fdb1b94a240889b57a650fd8a0b8bacb87fb8b9fddfb557`.
+
+Pending on Xiaomi: update from 0.1.2, verify server migration and game asset loading, then confirm manual changes persist after restart.
 
 # SroEM Mobile 0.1.2 — main
 
