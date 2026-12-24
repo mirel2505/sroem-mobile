@@ -30,6 +30,7 @@ Jocul rulează în browser (WebGPU); aplicația îl împachetează cu controale 
 ## Livrare
 - Adaugă un workflow GitHub Actions „Build APK" (manual, `workflow_dispatch`, și la push pe `main`) care construiește APK-ul de release și îl publică ca artefact + atașat la un GitHub Release.
 - Numele fișierului APK trebuie să conțină versiunea: `SroEM-Mobile-v0.1.0.apk`.
+- **Link de descărcare permanent (pentru site):** fiecare Release conține și o copie a aceluiași APK cu numele fix `SroEM-Mobile.apk`. Linkul stabil, care nu se schimbă niciodată la versiuni noi, e `https://github.com/mirel2505/sroem-mobile/releases/latest/download/SroEM-Mobile.apk` — site-ul integrează doar acest link.
 - **Semnare cu cheie fixă:** generează un keystore propriu al proiectului și pune-l în GitHub Secrets; toate build-urile se semnează cu aceeași cheie. NU folosi cheia debug generată de runner — se schimbă la fiecare build, iar versiunile noi nu s-ar mai instala peste cele vechi (ar cere dezinstalare).
 - La final, în issue-ul de lucru: linkul la Release/APK + lista scurtă a fișierelor schimbate față de baza de cod.
 
