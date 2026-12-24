@@ -55,6 +55,13 @@ Aplicația NU se actualizează niciodată direct din repository-ul original — 
 
 **Procedura la o versiune nouă a originalului:** se aduce codul nou în repository (remote `upstream`), se rezolvă conflictele păstrând lista de mai sus, se rulează testele + build-ul, se semnează cu cheia noastră și se publică următoarea versiune SroEM.
 
+## PREGĂTIT, NEAPLICAT — comutarea pe domeniul nou (sroem.ro)
+**NU se aplică încă.** Se activează doar la anunțul de comutare (când VPS-ul e probat cap-coadă). Până atunci adresa activă rămâne `https://sroem.ddns.net`.
+- Serverul implicit devine `https://sroem.ro` (rădăcină, https, fără port).
+- Migrare automată la prima pornire după update: adresele salvate `https://sroem.ddns.net` (și cele mai vechi: `http://sroem.ddns.net:5180`, `https://sroem.ddns.net/play`) se înlocuiesc cu `https://sroem.ro`.
+- Deep link-ul `sroem://play` NU se schimbă (ține de schemă, nu de domeniu).
+- Versiune la activare: următoarea după cea curentă (după 0.1.3 → 0.1.4, versionCode +1), aceeași cheie, ambele asseturi în Release.
+
 ## Criterii de acceptare
 - APK-ul se instalează pe Xiaomi 14T Pro, alături de aplicația originală.
 - La prima pornire se deschide direct serverul SroEM (nu opensro.online).
