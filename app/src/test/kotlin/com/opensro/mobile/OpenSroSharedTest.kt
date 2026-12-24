@@ -18,13 +18,13 @@ import kotlin.test.assertTrue
 class OpenSroSharedTest {
     @Test
     fun migrateOnlyLegacyServerRootsOnce() {
-        for (root in listOf("http://sroem.ddns.net:5180", "https://sroem.ddns.net")) {
+        for (root in listOf("http://sroem.ddns.net:5180", "https://sroem.ddns.net/play")) {
             for (url in listOf(root, "$root/")) {
-                assertEquals("https://sroem.ddns.net/play", migrateServerUrl(url, false))
+                assertEquals("https://sroem.ddns.net", migrateServerUrl(url, false))
                 assertEquals(url, migrateServerUrl(url, true))
             }
         }
-        for (url in listOf("https://sroem.ddns.net/play", "https://sroem.ddns.net/other",
+        for (url in listOf("https://sroem.ddns.net", "https://sroem.ddns.net/play/other", "https://sroem.ddns.net/other",
             "http://sroem.ddns.net:5180/custom", "https://example.org/")) {
             assertEquals(url, migrateServerUrl(url, false))
         }
@@ -184,7 +184,7 @@ class OpenSroSharedTest {
     fun appSettingsResolvesActiveUrlDefaultsAndClampsOpacity() {
         val defaults = AppSettings()
         assertEquals(ServerPreset.CUSTOM, defaults.serverPreset)
-        assertEquals("https://sroem.ddns.net/play", defaults.activeUrl())
+        assertEquals("https://sroem.ddns.net", defaults.activeUrl())
         assertTrue(defaults.keepAliveInBackground)
         assertEquals(BotScriptMode.NIX, defaults.botScriptMode)
 

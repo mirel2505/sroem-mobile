@@ -1,11 +1,11 @@
 package com.opensro.mobile.model
 
-private const val SROEM_PLAY_URL = "https://sroem.ddns.net/play"
+private const val SROEM_ROOT_URL = "https://sroem.ddns.net"
 
 internal fun migrateServerUrl(url: String, alreadyMigrated: Boolean): String {
     if (alreadyMigrated) return url
     return when (url.removeSuffix("/")) {
-        "http://sroem.ddns.net:5180", "https://sroem.ddns.net" -> SROEM_PLAY_URL
+        "http://sroem.ddns.net:5180", "https://sroem.ddns.net/play" -> SROEM_ROOT_URL
         else -> url
     }
 }
@@ -94,7 +94,7 @@ object GamepadDefaults {
 
 data class AppSettings(
     val serverPreset: ServerPreset = ServerPreset.CUSTOM,
-    val customUrl: String = SROEM_PLAY_URL,
+    val customUrl: String = SROEM_ROOT_URL,
     val orientationMode: OrientationMode = OrientationMode.LANDSCAPE_LOCK,
     val immersiveMode: Boolean = true,
     val keepScreenOn: Boolean = true,
