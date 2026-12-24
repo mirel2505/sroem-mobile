@@ -34,6 +34,11 @@ Jocul rulează în browser (WebGPU); aplicația îl împachetează cu controale 
 - **Semnare cu cheie fixă:** generează un keystore propriu al proiectului și pune-l în GitHub Secrets; toate build-urile se semnează cu aceeași cheie. NU folosi cheia debug generată de runner — se schimbă la fiecare build, iar versiunile noi nu s-ar mai instala peste cele vechi (ar cere dezinstalare).
 - La final, în issue-ul de lucru: linkul la Release/APK + lista scurtă a fișierelor schimbate față de baza de cod.
 
+## v0.1.1 — branding (după proba v0.1.0)
+- În ecranul de pornire al aplicației (`GameChrome.kt`, `BootScreen`), titlul mare „OpenSRO" devine **„SroEM"**. Restul ecranului rămâne identic.
+- Mențiunea mică **„Powered by OpenSRO" NU se schimbă și nu se șterge** — nici în aplicație, nici în joc. E obligația licenței AGPL pentru motorul gratuit.
+- Versiune: versionName `0.1.1`, versionCode `2`. Semnare cu aceeași cheie; Release nou cu ambele asseturi (`SroEM-Mobile-v0.1.1.apk` + copia fixă `SroEM-Mobile.apk`), ca linkul permanent să ducă la noua versiune.
+
 ## Criterii de acceptare
 - APK-ul se instalează pe Xiaomi 14T Pro, alături de aplicația originală.
 - La prima pornire se deschide direct serverul SroEM (nu opensro.online).
