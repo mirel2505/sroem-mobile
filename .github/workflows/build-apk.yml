@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths-ignore:
       - '**.md'
+      - '.github/workflows/hold-v011.yml'
 permissions:
   contents: read
 concurrency:
