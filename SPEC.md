@@ -20,6 +20,7 @@ Jocul rulează în browser (WebGPU); aplicația îl împachetează cu controale 
    Nu e nevoie de logică cu două adrese: numele DNS merge și pe Wi-Fi acasă, și pe date mobile.
 4. **Iconiță:** icon adaptive — monograma **„EM"** cu litere aurii în stil Silkroad (ca logo-ul SroEM de pe site), pe fundal închis.
 5. **Versiune:** versionName `0.1.0`, versionCode `1`.
+6. **Deep link de pe site:** în AndroidManifest, pe activitatea principală, un intent-filter: action VIEW, categoriile DEFAULT + BROWSABLE, data scheme=`sroem` host=`play`. Când un link `sroem://play` e apăsat în browser, aplicația se deschide. (Site-ul folosește asta la butonul Play Now pe mobil: deschide aplicația dacă e instalată, altfel duce la descărcarea APK-ului. Jocul web nu se deschide pe telefon.)
 
 ## Ce NU se schimbă
 - Logica jocului, botul NIX, panoul de control și modul lui de deschidere (liniuța de pe marginea stângă a ecranului) rămân exact ca în baza de cod.
@@ -36,3 +37,4 @@ Jocul rulează în browser (WebGPU); aplicația îl împachetează cu controale 
 - La prima pornire se deschide direct serverul SroEM (nu opensro.online).
 - Login cu contul de test `m/m`, jocul se încarcă și se poate juca.
 - Adresa serverului se poate schimba în continuare din panou (Server → Custom Server).
+- Un link `sroem://play` apăsat în browserul telefonului deschide aplicația.
