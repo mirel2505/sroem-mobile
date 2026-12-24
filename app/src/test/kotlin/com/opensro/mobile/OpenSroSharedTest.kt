@@ -4,6 +4,7 @@ import com.opensro.mobile.input.GoldFarmBridge
 import com.opensro.mobile.input.SroInputBridge
 import com.opensro.mobile.input.SroKeys
 import com.opensro.mobile.model.AppSettings
+import com.opensro.mobile.model.migrateServerUrl
 import com.opensro.mobile.model.BotScriptMode
 import com.opensro.mobile.model.FarmSpotInfo
 import com.opensro.mobile.model.ServerPreset
@@ -15,6 +16,20 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class OpenSroSharedTest {
+    @Test
+    fun migrateOnlyLegacyServerRootsOnce() {
+        for (root in listOf("http://sroem.ddns.net:5180", "https://sroem.ddns.net")) {
+            for (url in listOf(root, "$root/")) {
+                assertEquals("https://sroem.ddns.net/play", migrateServerUrl(url, false))
+                assertEquals(url, migrateServerUrl(url, true))
+            }
+        }
+        for (url in listOf("https://sroem.ddns.net/play", "https://sroem.ddns.net/other",
+            "http://sroem.ddns.net:5180/custom", "https://example.org/")) {
+            assertEquals(url, migrateServerUrl(url, false))
+        }
+    }
+
     @Test
     fun sanitizeNormalizesValidUrlsAndRejectsUnsafeSchemes() {
         assertEquals("https://opensro.online/play", UrlSanitizer.sanitize("opensro.online/play"))
@@ -169,7 +184,7 @@ class OpenSroSharedTest {
     fun appSettingsResolvesActiveUrlDefaultsAndClampsOpacity() {
         val defaults = AppSettings()
         assertEquals(ServerPreset.CUSTOM, defaults.serverPreset)
-        assertEquals("http://sroem.ddns.net:5180", defaults.activeUrl())
+        assertEquals("https://sroem.ddns.net/play", defaults.activeUrl())
         assertTrue(defaults.keepAliveInBackground)
         assertEquals(BotScriptMode.NIX, defaults.botScriptMode)
 

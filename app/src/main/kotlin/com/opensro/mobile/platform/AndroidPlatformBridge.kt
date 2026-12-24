@@ -32,6 +32,7 @@ import androidx.webkit.WebViewFeature
 import com.opensro.mobile.input.SroInputBridge
 import com.opensro.mobile.input.SroKey
 import com.opensro.mobile.model.AppSettings
+import com.opensro.mobile.model.migrateServerUrl
 import com.opensro.mobile.model.BotScriptMode
 import com.opensro.mobile.model.GamepadDefaults
 import com.opensro.mobile.model.OrientationMode
@@ -56,6 +57,14 @@ class AndroidSettingsStore(context: Context) : SettingsStore {
 
     override fun load(): AppSettings {
         val defaults = AppSettings()
+        val saved = prefs.getString(KEY_CUSTOM_URL, null) ?: defaults.customUrl
+        val migrated = prefs.getBoolean(KEY_PLAY_URL_MIGRATED, false)
+        val customUrl = migrateServerUrl(saved, migrated)
+        if (!migrated) {
+            val edit = prefs.edit().putBoolean(KEY_PLAY_URL_MIGRATED, true)
+            if (customUrl != saved) edit.putString(KEY_CUSTOM_URL, customUrl)
+            edit.apply()
+        }
         val preset = ServerPreset.entries.firstOrNull { it.name == prefs.getString(KEY_SERVER_PRESET, null) }
             ?: defaults.serverPreset
         val orientation = OrientationMode.entries.firstOrNull { it.name == prefs.getString(KEY_ORIENTATION, null) }
@@ -66,7 +75,7 @@ class AndroidSettingsStore(context: Context) : SettingsStore {
 
         return AppSettings(
             serverPreset = preset,
-            customUrl = prefs.getString(KEY_CUSTOM_URL, defaults.customUrl) ?: defaults.customUrl,
+            customUrl = customUrl,
             orientationMode = orientation,
             immersiveMode = prefs.getBoolean(KEY_IMMERSIVE, true),
             keepScreenOn = prefs.getBoolean(KEY_KEEP_SCREEN_ON, true),
@@ -127,6 +136,7 @@ class AndroidSettingsStore(context: Context) : SettingsStore {
         const val KEY_LLM_TOKEN = "llm_token"
         const val KEY_SERVER_PRESET = "server_preset"
         const val KEY_CUSTOM_URL = "custom_url"
+        const val KEY_PLAY_URL_MIGRATED = "sroem_play_url_migrated"
         const val KEY_ORIENTATION = "orientation_mode"
         const val KEY_IMMERSIVE = "immersive_mode"
         const val KEY_KEEP_SCREEN_ON = "keep_screen_on"
