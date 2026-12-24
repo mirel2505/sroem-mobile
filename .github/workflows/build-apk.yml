@@ -1,0 +1,77 @@
+name: Build APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+permissions:
+  contents: read
+concurrency:
+  group: sroem-release
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Test and assemble
+        run: ./gradlew --no-daemon :app:testReleaseUnitTest :app:assembleRelease
+      - name: Verify package and version
+        run: |
+          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          echo "$tools" >> "$GITHUB_PATH"
+          cd app/build/outputs/apk/release
+          version=$(jq -er '.elements[0].versionName' output-metadata.json)
+          code=$(jq -er '.elements[0].versionCode' output-metadata.json)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          "$tools/aapt" dump badging app-release-unsigned.apk > "$RUNNER_TEMP/package.txt"
+          grep -F "package: name='com.sroem.mobile' versionCode='$code' versionName='$version'" "$RUNNER_TEMP/package.txt"
+          grep -F "application-label:'SroEM Mobile'" "$RUNNER_TEMP/package.txt"
+          echo "TAG=v$version" >> "$GITHUB_ENV"
+          echo "APK=SroEM-Mobile-v$version.apk" >> "$GITHUB_ENV"
+      - name: Sign and verify
+        env:
+          SIGNING: ${{ secrets.SROEM_SIGNING }}
+        run: |
+          if [[ -z "$SIGNING" ]]; then
+            echo "::error::Set SROEM_SIGNING with tools/setup-signing.sh, then rerun this job."
+            exit 1
+          fi
+          umask 077
+          key="$RUNNER_TEMP/sroem.p12"
+          trap 'rm -f "$key"' EXIT
+          jq -er .keystore <<< "$SIGNING" | base64 -d > "$key"
+          password=$(jq -er .password <<< "$SIGNING")
+          export password
+          unset SIGNING
+          apksigner sign --ks "$key" --ks-key-alias sroem --ks-pass env:password --out "$APK" app/build/outputs/apk/release/app-release-unsigned.apk
+          apksigner verify --verbose --print-certs "$APK"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SroEM-Mobile-${{ env.TAG }}
+          path: ${{ env.APK }}
+          if-no-files-found: error
+      - name: Publish signed APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)" = "$GITHUB_SHA" || {
+              echo "::error::Version already published from another commit. Bump versionName and versionCode."
+              exit 1
+            }
+            gh release upload "$TAG" "$APK" --clobber
+          else
+            gh release create "$TAG" "$APK" --target "$GITHUB_SHA" --title "SroEM Mobile $TAG" --notes "Powered by OpenSRO · AGPL-3.0-or-later"
+          fi

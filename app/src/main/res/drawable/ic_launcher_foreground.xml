@@ -1,24 +1,24 @@
-<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <!-- Outer compass ring inside adaptive icon safe zone -->
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M54,26 A28,28 0 1,0 54,82 A28,28 0 1,0 54,26 Z"
-        android:strokeColor="#8F6F2E"
-        android:strokeWidth="2.5" />
-    <!-- Cardinal compass star -->
-    <path
-        android:fillColor="#D4A84B"
-        android:pathData="M54,24 L60,48 L84,54 L60,60 L54,84 L48,60 L24,54 L48,48 Z" />
-    <!-- Inner diamond accent -->
-    <path
-        android:fillColor="#101820"
-        android:pathData="M54,46 L62,54 L54,62 L46,54 Z" />
-    <path
-        android:fillColor="#E6EEF2"
-        android:pathData="M54,50 L58,54 L54,58 L50,54 Z" />
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="-1">
+        <group android:translateY="1.6">
+            <path android:fillColor="#703707" android:strokeWidth="2" android:strokeColor="#080405"
+                android:pathData="M27,39H48L49,47L45,42H36V52H43L46,49V58L43,55H36V66H45L50,60L48,69H27L30,66V42Z M50,39H60L68,58L75,39H84L81,42V66L84,69H72L75,66V48L66,70L56,48V65L60,69H49L53,65V43Z" />
+        </group>
+        <path android:strokeColor="#FFE19A" android:strokeWidth="0.55"
+            android:pathData="M27,39H48L49,47L45,42H36V52H43L46,49V58L43,55H36V66H45L50,60L48,69H27L30,66V42Z M50,39H60L68,58L75,39H84L81,42V66L84,69H72L75,66V48L66,70L56,48V65L60,69H49L53,65V43Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:startY="39" android:endY="69" android:startX="0" android:endX="0">
+                    <item android:offset="0" android:color="#FFF4B8" />
+                    <item android:offset="0.39" android:color="#F5B845" />
+                    <item android:offset="0.52" android:color="#B56812" />
+                    <item android:offset="0.58" android:color="#FFE697" />
+                    <item android:offset="1" android:color="#D38A22" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+    <path android:fillColor="#EAB354" android:pathData="M34,35L50,33L54,28L58,33L74,35L58,35L54,37L50,35Z M35,74L50,74L54,72L58,74L73,74L58,76L54,80L50,76Z" />
 </vector>

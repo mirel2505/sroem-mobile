@@ -1,9 +1,13 @@
-<?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <gradient
-        android:angle="135"
-        android:centerColor="#16212C"
-        android:endColor="#0C131A"
-        android:startColor="#1E2D3B"
-        android:type="linear" />
-</shape>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M0,0H108V108H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="54" android:centerY="48"
+                android:gradientRadius="48" android:startColor="#47311F" android:endColor="#080A10" />
+        </aapt:attr>
+    </path>
+    <path android:strokeColor="#976B32" android:strokeWidth="0.6"
+        android:pathData="M54,22A32,32 0,1 0,54,86A32,32 0,1 0,54,22Z" />
+</vector>

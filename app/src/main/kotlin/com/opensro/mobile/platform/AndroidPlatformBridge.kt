@@ -55,8 +55,9 @@ class AndroidSettingsStore(context: Context) : SettingsStore {
     private val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
     override fun load(): AppSettings {
+        val defaults = AppSettings()
         val preset = ServerPreset.entries.firstOrNull { it.name == prefs.getString(KEY_SERVER_PRESET, null) }
-            ?: ServerPreset.PLAY
+            ?: defaults.serverPreset
         val orientation = OrientationMode.entries.firstOrNull { it.name == prefs.getString(KEY_ORIENTATION, null) }
             ?: OrientationMode.LANDSCAPE_LOCK
         // Old builds may have stored "OSB" (removed): fall back to the bundled NIX bot.
@@ -65,7 +66,7 @@ class AndroidSettingsStore(context: Context) : SettingsStore {
 
         return AppSettings(
             serverPreset = preset,
-            customUrl = prefs.getString(KEY_CUSTOM_URL, "").orEmpty(),
+            customUrl = prefs.getString(KEY_CUSTOM_URL, defaults.customUrl) ?: defaults.customUrl,
             orientationMode = orientation,
             immersiveMode = prefs.getBoolean(KEY_IMMERSIVE, true),
             keepScreenOn = prefs.getBoolean(KEY_KEEP_SCREEN_ON, true),

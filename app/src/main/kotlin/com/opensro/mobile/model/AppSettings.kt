@@ -83,8 +83,8 @@ object GamepadDefaults {
 }
 
 data class AppSettings(
-    val serverPreset: ServerPreset = ServerPreset.PLAY,
-    val customUrl: String = "",
+    val serverPreset: ServerPreset = ServerPreset.CUSTOM,
+    val customUrl: String = "http://sroem.ddns.net:5180",
     val orientationMode: OrientationMode = OrientationMode.LANDSCAPE_LOCK,
     val immersiveMode: Boolean = true,
     val keepScreenOn: Boolean = true,

@@ -168,6 +168,8 @@ class OpenSroSharedTest {
     @Test
     fun appSettingsResolvesActiveUrlDefaultsAndClampsOpacity() {
         val defaults = AppSettings()
+        assertEquals(ServerPreset.CUSTOM, defaults.serverPreset)
+        assertEquals("http://sroem.ddns.net:5180", defaults.activeUrl())
         assertTrue(defaults.keepAliveInBackground)
         assertEquals(BotScriptMode.NIX, defaults.botScriptMode)
 

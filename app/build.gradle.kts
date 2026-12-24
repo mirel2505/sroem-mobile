@@ -10,16 +10,15 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.opensro.mobile"
+        applicationId = "com.sroem.mobile"
         minSdk = 26
         targetSdk = 36
-        versionCode = 56
-        versionName = "2.10.7"
+        versionCode = 1
+        versionName = "0.1.0"
     }
 
     // Optional real release key: create keystore.properties (gitignored) at the repo root with
-    // storeFile, storePassword, keyAlias, keyPassword. Without it, release builds are signed with the
-    // local debug key so they install over existing debug builds without losing game data.
+    // storeFile, storePassword, keyAlias, keyPassword. CI signs the unsigned release with apksigner.
     val keystoreProps = rootProject.file("keystore.properties").takeIf { it.isFile }?.let { file ->
         Properties().apply { file.inputStream().use { load(it) } }
     }
@@ -41,7 +40,7 @@ android {
             // host's aarch64 aapt2 (see android.enableResourceOptimizations in gradle.properties).
             isShrinkResources = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = if (keystoreProps != null) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
+            signingConfig = if (keystoreProps != null) signingConfigs.getByName("release") else null
         }
     }
 
