@@ -42,6 +42,19 @@ Jocul rulează în browser (WebGPU); aplicația îl împachetează cu controale 
 - **Auto-update:** la pornire, aplicația verifică o singură dată ultima versiune (`https://api.github.com/repos/mirel2505/sroem-mobile/releases/latest`, câmpul `tag_name`) și o compară cu versiunea instalată. Dacă e mai nouă: dialog cu versiunea nouă și butoanele „Actualizează" / „Mai târziu". „Actualizează" descarcă APK-ul de pe linkul permanent (`.../releases/latest/download/SroEM-Mobile.apk`) și deschide instalatorul Android (permisiunea `REQUEST_INSTALL_PACKAGES`); confirmarea instalării o dă utilizatorul în fereastra de sistem — complet silențios nu permite Android în afara Play Store. Verificarea e silențioasă când nu e nimic nou sau nu e net. În plus, un buton „Verifică actualizări" în panou, pagina System. Fără serviciu de fundal, fără verificări repetate.
 - Versiune: versionName `0.1.1`, versionCode `2`. Semnare cu aceeași cheie; Release nou cu ambele asseturi (`SroEM-Mobile-v0.1.1.apk` + copia fixă `SroEM-Mobile.apk`), ca linkul permanent să ducă la noua versiune.
 
+## Actualizări de la dezvoltatorul original (procedură permanentă)
+Aplicația NU se actualizează niciodată direct din repository-ul original — APK-ul original e semnat cu cheia lor (nu se instalează peste al nostru) și ar aduce înapoi adresa și numele lor. Fluxul corect: versiune nouă la original → integrată în repository-ul nostru, cu modificările noastre păstrate → publicată ca versiune SroEM → jucătorii o primesc prin auto-update-ul nostru.
+
+**Lista modificărilor noastre față de baza v2.10.7 (se păstrează la orice integrare):**
+1. applicationId `com.sroem.mobile`, nume „SroEM Mobile", iconița EM
+2. Server implicit `https://sroem.ddns.net` (Custom) + migrările de adrese vechi
+3. BootScreen: titlul „SroEM" + „Thank you, OpenSRO, for the open-source engine!"
+4. Deep link `sroem://play`
+5. Auto-update spre `mirel2505/sroem-mobile` (NU spre repository-ul original)
+6. Workflow-ul nostru de build + cheia noastră de semnare (secretul SROEM_SIGNING)
+
+**Procedura la o versiune nouă a originalului:** se aduce codul nou în repository (remote `upstream`), se rezolvă conflictele păstrând lista de mai sus, se rulează testele + build-ul, se semnează cu cheia noastră și se publică următoarea versiune SroEM.
+
 ## Criterii de acceptare
 - APK-ul se instalează pe Xiaomi 14T Pro, alături de aplicația originală.
 - La prima pornire se deschide direct serverul SroEM (nu opensro.online).
