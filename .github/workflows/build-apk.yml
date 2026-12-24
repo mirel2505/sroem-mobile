@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths-ignore:
       - '**.md'
+      - '.github/workflows/copy-v010.yml'
 permissions:
   contents: read
 concurrency:
@@ -67,14 +68,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          cp "$APK" SroEM-Mobile.apk
           if gh release view "$TAG" >/dev/null 2>&1; then
             test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)" = "$GITHUB_SHA" || {
               echo "::error::Version already published from another commit. Bump versionName and versionCode."
               exit 1
             }
-            gh release upload "$TAG" "$APK" --clobber
+            gh release upload "$TAG" "$APK" SroEM-Mobile.apk --clobber
           else
-            gh release create "$TAG" "$APK" --target "$GITHUB_SHA" --title "SroEM Mobile $TAG" --notes "Powered by OpenSRO · AGPL-3.0-or-later"
+            gh release create "$TAG" "$APK" SroEM-Mobile.apk --target "$GITHUB_SHA" --title "SroEM Mobile $TAG" --notes "Powered by OpenSRO · AGPL-3.0-or-later"
           fi
       - name: Report v0.1.0 delivery in issue 1
         if: env.TAG == 'v0.1.0'
