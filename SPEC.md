@@ -35,8 +35,8 @@ Jocul rulează în browser (WebGPU); aplicația îl împachetează cu controale 
 - La final, în issue-ul de lucru: linkul la Release/APK + lista scurtă a fișierelor schimbate față de baza de cod.
 
 ## v0.1.1 — branding (după proba v0.1.0)
-- În ecranul de pornire al aplicației (`GameChrome.kt`, `BootScreen`), titlul mare „OpenSRO" devine **„SroEM"**. Restul ecranului rămâne identic.
-- Mențiunea mică **„Powered by OpenSRO" NU se schimbă și nu se șterge** — nici în aplicație, nici în joc. E obligația licenței AGPL pentru motorul gratuit.
+- În ecranul de pornire al aplicației (`GameChrome.kt`, `BootScreen`): titlul mare „OpenSRO" devine **„SroEM"**, iar rândul mic de sub el, „Powered by OpenSRO", devine mesajul de mulțumire **„Thank you, OpenSRO, for the open-source engine!"**. Creditul către OpenSRO rămâne vizibil pe ecranul de încărcare (obligația licenței AGPL) — doar formularea e de mulțumire. Restul ecranului rămâne identic.
+- Mențiunea „Powered by OpenSRO" din joc (clientul web, separat de aplicație) nu se atinge aici.
 - Versiune: versionName `0.1.1`, versionCode `2`. Semnare cu aceeași cheie; Release nou cu ambele asseturi (`SroEM-Mobile-v0.1.1.apk` + copia fixă `SroEM-Mobile.apk`), ca linkul permanent să ducă la noua versiune.
 
 ## Criterii de acceptare
