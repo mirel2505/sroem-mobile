@@ -1,3 +1,13 @@
+# SroEM Mobile 0.1.1 — main
+
+Published [v0.1.1](https://github.com/mirel2505/sroem-mobile/releases/tag/v0.1.1) at bcbcc6eb1e44ff9c470e17a75c0795ef69c4d512 on 2026-12-24. [Build and tests](https://github.com/mirel2505/sroem-mobile/actions/runs/51566669924) · [Issue #1](https://github.com/mirel2505/sroem-mobile/issues/1#issuecomment-8030015247) · [Permanent download](https://github.com/mirel2505/sroem-mobile/releases/latest/download/SroEM-Mobile.apk)
+
+BootScreen title and credit updated. One automatic GitHub release check per activity session and manual checks in System. The updater checks package, version and signer before requesting system installation. No changes to the game, NIX, controls or server defaults.
+
+Unit tests including numeric version comparison, release assembly and package checks passed for com.sroem.mobile 0.1.1 (2). APK v2/v3 signatures verified with the same certificate as 0.1.0. Both SroEM-Mobile-v0.1.1.apk and the permanent download returned HTTP 200 and identical bytes. SHA-256 `137f89166e3cc0f8ab6c644e2095cb40b505d52d3907db4aed0e3b8565973e14`.
+
+Pending on Xiaomi 14T Pro: install over 0.1.0 manually, check retained settings, loading screen and silent startup. With a newer release, test the prompt, deferral, manual check and Android installation confirmation.
+
 # SroEM Mobile 0.1.0 — main
 
 Import e8d3256d5b1eca69e297cd324755862dcaf3418f preserves both histories, including upstream v2.10.7 (217a2c55ab30b401aee12bce1e54f421b28fa61f). Original README in README.upstream.md. LICENSE, THIRD_PARTY_NOTICES.md, NIX, game, panel and touch controls unchanged.
