@@ -1,11 +1,12 @@
 package com.opensro.mobile.model
 
-private const val SROEM_ROOT_URL = "https://sroem.ro"
+private const val SROEM_ROOT_URL = "https://play.sroem.ro"
 
 internal fun migrateServerUrl(url: String, alreadyMigrated: Boolean): String {
     if (alreadyMigrated) return url
     return when (url.removeSuffix("/")) {
-        "https://sroem.ddns.net", "http://sroem.ddns.net:5180", "https://sroem.ddns.net/play" -> SROEM_ROOT_URL
+        "https://sroem.ro", "https://sroem.ddns.net",
+        "http://sroem.ddns.net:5180", "https://sroem.ddns.net/play" -> SROEM_ROOT_URL
         else -> url
     }
 }
