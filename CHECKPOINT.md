@@ -1,3 +1,13 @@
+# SroEM Mobile 0.1.2 — main
+
+Published [v0.1.2](https://github.com/mirel2505/sroem-mobile/releases/tag/v0.1.2) at e7f34329293cd0e56da5ee443c5bfec1aebf136f on 2026-12-24. [Build and tests](https://github.com/mirel2505/sroem-mobile/actions/runs/51568671341) · [Issue #1](https://github.com/mirel2505/sroem-mobile/issues/1#issuecomment-8030336147) · [Permanent download](https://github.com/mirel2505/sroem-mobile/releases/latest/download/SroEM-Mobile.apk)
+
+Default Custom Server is https://sroem.ddns.net/play. First load migrates only the two legacy roots (with optional trailing slash). The marker and URL change are saved together. Presets and subsequent edits are preserved.
+
+Unit tests covering the default, migration and preservation of custom URLs, release assembly and package checks passed for com.sroem.mobile 0.1.2 (3). APK v2/v3 signatures verified with the same certificate as 0.1.1. Both download URLs returned HTTP 200 and identical bytes. SHA-256 `28a42fd7768be18309a8af83e156bb38b274cbc73d1a2c3b3ede3fa0a0581024`.
+
+Pending on Xiaomi: update from 0.1.1, verify the saved server and game rendering, then confirm manual changes persist after restart.
+
 # SroEM Mobile 0.1.1 — main
 
 Published [v0.1.1](https://github.com/mirel2505/sroem-mobile/releases/tag/v0.1.1) at bcbcc6eb1e44ff9c470e17a75c0795ef69c4d512 on 2026-12-24. [Build and tests](https://github.com/mirel2505/sroem-mobile/actions/runs/51566669924) · [Issue #1](https://github.com/mirel2505/sroem-mobile/issues/1#issuecomment-8030015247) · [Permanent download](https://github.com/mirel2505/sroem-mobile/releases/latest/download/SroEM-Mobile.apk)
