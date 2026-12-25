@@ -1,3 +1,13 @@
+# SroEM Mobile 1.1.0 — main
+
+Published [v1.1.0](https://github.com/mirel2505/sroem-mobile/releases/tag/v1.1.0) at 5c19512cb568d6c4dba7efba037870b76e040d9e on 2026-12-25. [Build](https://github.com/mirel2505/sroem-mobile/actions/runs/51757457110) · [Implementation and test report](https://github.com/mirel2505/sroem-mobile/issues/1#issuecomment-8061453223) · [Permanent download](https://github.com/mirel2505/sroem-mobile/releases/latest/download/SroEM-Mobile.apk)
+
+Added private compressed SROPACK2 storage, v3 manifest synchronization, decoded content checks, range resume and differential reuse, mobile consent, progress and WebView interception. Standard index only. HD endpoint returned 404. Unindexed requests use the network.
+
+Passed 4 targeted JVM tests, full live index parsing, two real pack checks (36 entries), app JVM tests and release build. Package com.sroem.mobile 1.1.0 (7), same v2/v3 signing certificate. Both downloads returned HTTP 200 with identical SHA-256 `a80c986679a7dd8d3f1c731b92896c119c29a4048aa3c348137a56570038c2d1`.
+
+Next: on Xiaomi verify initial full transfer, metered consent, restart and cellular handover, actual WebView traffic, login, gameplay and changed translations. Full device checks are pending. backup/v1.0.0 untouched.
+
 # SroEM Mobile 1.0.0 — main
 
 First official [release v1.0.0](https://github.com/mirel2505/sroem-mobile/releases/tag/v1.0.0) at 7a83eca959bae21bff682a73d9ce5f482ac3daca. [Build and tests](https://github.com/mirel2505/sroem-mobile/actions/runs/51674347531) · [Issue #1](https://github.com/mirel2505/sroem-mobile/issues/1#issuecomment-8047665355) · [Permanent download](https://github.com/mirel2505/sroem-mobile/releases/latest/download/SroEM-Mobile.apk)
