@@ -92,13 +92,47 @@ class PackTest {
           "groups":[{"packs":[${pack("a")},${pack("b")}]}],
           "assets":[${asset("a")},${asset("b")}],
           "aliases":[{"path":"/assets/alias","of":"/assets/b"}]}"""
-        val order = """{"format":"sro-background-install","version":1,"tiers":[{"paths":["/assets/ALIAS"]}]}"""
+        val order = """{"format":"sro-background-install","version":1,"tiers":[{"name":"interface","paths":["/assets/ALIAS"]}]}"""
         val index = parseIndex(json.reader(),order.reader())
         assertEquals("/assets/packs/b.bin",index.packs.first().path)
+        assertFalse(index.canPlay(emptySet()))
+        assertTrue(index.canPlay(setOf(digest)))
         assertSame(index.byPath["/assets/b"],index.byPath["/assets/alias"])
         assertEquals(48L,index.total)
         assertEquals(4L,index.decoded)
         assertTrue(runCatching { parseIndex(json.replace("/assets/a","/assets/../a").reader(),null) }.isFailure)
         assertTrue(runCatching { parseIndex(json.replace(digest,"invalid").reader(),null) }.isFailure)
+    }
+
+    @Test fun webViewSeeksOnlyOnce() {
+        val data = ByteArray(1000) { it.toByte() }
+        for (r in listOf("bytes=805-882", "bytes=0-63", "bytes=400-", "bytes=-5")) {
+            val span = byteRange(r,data.size.toLong())!!
+            webViewBody(data.inputStream(),span).use { body ->
+                assertEquals(span,byteRange(r,body.available().toLong()))
+                assertEquals(span.first,body.skip(span.first))
+                assertArrayEquals(data.copyOfRange(span.first.toInt(),span.last.toInt()+1),body.readBytes())
+            }
+        }
+    }
+
+    @Test fun unusableArchiveHandsOffToNetwork() {
+        val file = File.createTempFile("verified", ".bin")
+        try {
+            file.writeBytes(ByteArray(20))
+            val archive = VerifiedArchive(file,20)
+            archive.open()!!.close()
+            file.writeBytes(ByteArray(10))
+            assertNull(archive.open())
+            file.delete()
+            assertNull(archive.open())
+        } finally { file.delete() }
+    }
+
+    @Test fun requireAllEssentialPacks() {
+        val index = Index(emptyList(),emptyMap(),setOf("interface","combat","sounds"))
+        assertFalse(index.canPlay(setOf("interface","combat","rest")))
+        assertTrue(index.canPlay(setOf("interface","combat","sounds")))
+        assertFalse(Index(emptyList(),emptyMap()).canPlay(emptySet()))
     }
 }

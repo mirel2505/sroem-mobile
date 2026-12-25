@@ -45,7 +45,7 @@ internal class Pack(val path: String, val hash: String, val bytes: Long, val fil
 }
 
 internal data class Entry(val pack: Pack, val file: Member)
-internal class Index(val packs: List<Pack>, val byPath: Map<String, Entry>) {
+internal class Index(val packs: List<Pack>, val byPath: Map<String, Entry>, val essential: Set<String> = emptySet()) {
     val total = packs.sumOf { it.bytes }
     val count = packs.sumOf { it.files.size }
     val decoded = packs.flatMap { it.files }.distinctBy { it.hash }.sumOf { it.length }
@@ -95,18 +95,23 @@ internal fun parseIndex(source: Reader, order: Reader?): Index {
     require(members.isEmpty())
     aliases.forEach { (alias, target) -> entries[target]?.let { entries.putIfAbsent(alias, it) } }
     val priority = linkedSetOf<Pack>()
+    val essential = hashSetOf<String>()
     if (order != null) {
         val list = JsonParser.parseReader(order).asJsonObject
         require(list.str("format") == "sro-background-install" && list.get("version").asInt == 1)
         list.getAsJsonArray("tiers").forEach { tier ->
+            val required = tier.asJsonObject.get("name")?.asString in listOf("interface", "combat", "world-sounds")
             tier.asJsonObject.getAsJsonArray("paths").forEach {
                 val key = it.asString.lowercase()
-                (entries[key] ?: entries["$key.gz"])?.let { e -> priority.add(e.pack) }
+                (entries[key] ?: entries["$key.gz"])?.let { e ->
+                    priority.add(e.pack)
+                    if (required) essential.add(e.pack.hash)
+                }
             }
         }
     }
     priority.addAll(all)
-    return Index(priority.toList(), entries)
+    return Index(priority.toList(), entries, essential)
 }
 
 internal fun InputStream.matches(length: Long, expected: String, buffer: ByteArray): Boolean {
@@ -159,4 +164,26 @@ internal fun byteRange(header: String?, size: Long): LongRange? {
     val end = if (parts[1].isEmpty() || parts[0].isEmpty()) size-1
         else minOf(size-1,parts[1].toLongOrNull() ?: return null)
     return if (start in 0..end) start..end else null
+}
+
+internal fun Index.canPlay(verified: Set<String>) = essential.isNotEmpty() && verified.containsAll(essential)
+
+// AndroidStreamReaderURLLoader validates Range against available() and
+// calls skip(start) itself. Supply the prefix and cap reads at end+1.
+internal fun webViewBody(stream: InputStream, span: LongRange): InputStream =
+    Limited(stream, span.last + 1)
+
+internal class VerifiedArchive(private val file: File, private val bytes: Long) {
+    private val stamp = file.lastModified()
+    fun open(): InputStream? {
+        if (!file.isFile || file.length() != bytes || file.lastModified() != stamp) return null
+        return try {
+            file.inputStream().also {
+                if (it.channel.size() != bytes || file.lastModified() != stamp) {
+                    it.close()
+                    return null
+                }
+            }
+        } catch (_: IOException) { null }
+    }
 }

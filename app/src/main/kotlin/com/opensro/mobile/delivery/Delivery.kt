@@ -44,19 +44,12 @@ private fun fetch(url: String, start: Long = 0, end: Long = 0, total: Long = 0):
     } catch (e: Exception) { c.disconnect(); throw e }
 }
 
-private data class Snapshot(val pack: Pack, val disk: File, val time: Long)
-private class LocalAssets(val server: String, val index: Index, store: PackStore) {
-    private val archives = index.packs.filter { it.hash in store.verified }.associate { p ->
-        val file = store.archive(p)
-        p.path to Snapshot(p,file,file.lastModified())
-    }
+private class LocalAssets(val server: String, val index: Index, private val store: PackStore) {
+    private val archives = java.util.concurrent.ConcurrentHashMap<String, VerifiedArchive>()
 
-    // The path resolves through the current manifest, then through the decoded
-    // digest. Identical direct assets can share a verified slice across packs.
-    private val byHash = buildMap<String,Entry> {
-        for (item in index.byPath.values) {
-            if (item.pack.path in archives) putIfAbsent(item.file.hash, item)
-        }
+    fun publish(pack: Pack) {
+        if (pack.hash in store.verified)
+            archives[pack.path] = VerifiedArchive(store.archive(pack), pack.bytes)
     }
 
     fun intercept(request: WebResourceRequest): WebResourceResponse? {
@@ -65,41 +58,38 @@ private class LocalAssets(val server: String, val index: Index, store: PackStore
         if (uri.scheme != "https" || uri.encodedAuthority?.lowercase() != server.removePrefix("https://")) return null
         val path = uri.path ?: return null
         if (!path.startsWith("/assets/") && !path.startsWith("/hd/")) return null
-        val requested = index.byPath[path.lowercase()]
-        val entry = requested?.let { byHash[it.file.hash] ?: return null }
-        if (requested?.file?.length != entry?.file?.length) return null
-        val snapshot = archives[entry?.pack?.path ?: path] ?: return null
-        val (pack, disk, time) = snapshot
-        if (time != disk.lastModified() || disk.length() != pack.bytes) return null
+        val entry = index.byPath[path.lowercase()]
+        val archive = archives[entry?.pack?.path ?: path] ?: return null
         val member = entry?.file
-        val size = member?.length ?: pack.bytes
+        val size = member?.length ?: index.packs.firstOrNull { it.path == path }?.bytes ?: return null
         val range = request.requestHeaders.entries.firstOrNull { it.key.equals("Range", true) }?.value
         val span = byteRange(range,size) ?: return null
-        val length = span.last - span.first + 1
-        val headers = mutableMapOf("Content-Length" to length.toString(), "Accept-Ranges" to "bytes",
+        val headers = mutableMapOf("Accept-Ranges" to "bytes",
             "Cache-Control" to "no-store", "Cross-Origin-Resource-Policy" to "same-origin")
         if (range != null) headers["Content-Range"] = "bytes ${span.first}-${span.last}/$size"
-        val stream = if (member == null) disk.slice(span.first,length) else {
+        val stream = if (member == null) (archive.open() ?: return null) else {
             // Validate direct responses before handing them to the WebView.
             if (member.length > 32L*1024*1024) return null
             val data = ByteArray(member.length.toInt())
-            disk.slice(pack.header+member.offset,member.stored).use { raw ->
+            (archive.open() ?: return null).use { file ->
+                file.channel.position(requireNotNull(entry).pack.header + member.offset)
+                val raw = Limited(file, member.stored)
                 DataInputStream(member.decode(raw)).use { input ->
                     input.readFully(data)
                     if (input.read() != -1) return null
                 }
             }
             if (!data.inputStream().matches(member.length,member.hash,ByteArray(8192))) return null
-            ByteArrayInputStream(data,span.first.toInt(),length.toInt())
+            ByteArrayInputStream(data)
         }
-        return WebResourceResponse(requested?.file?.mime ?: "application/octet-stream", null,
-            if (range == null) 200 else 206, if (range == null) "OK" else "Partial Content", headers, stream)
+        return WebResourceResponse(member?.mime ?: "application/octet-stream", null,
+            if (range == null) 200 else 206, if (range == null) "OK" else "Partial Content", headers, webViewBody(stream, span))
     }
 }
 
 internal data class Progress(val count: Int = 0, val files: Int = 0, val done: Long = 0,
     val transfer: Long = 0, val full: Long = 0, val decoded: Long = 0,
-    val consent: Boolean = false, val status: String = "Verificăm datele jocului…")
+    val consent: Boolean = false, val ready: Boolean = false, val status: String = "Verificăm datele jocului…")
 
 private class ConsentNeeded : Exception()
 
@@ -107,16 +97,51 @@ internal class GameDelivery(private val app: Application) : AndroidViewModel(app
     var progress by mutableStateOf<Progress?>(Progress())
         private set
     @Volatile private var local: LocalAssets? = null
-    private var started = false
-    private val consent = CompletableDeferred<Unit>()
+    private val prefs = app.getSharedPreferences("game_delivery", 0)
     private val network = app.getSystemService(ConnectivityManager::class.java)
+    private var consent = CompletableDeferred<Unit>()
+    private var job: Job? = null
+    private var initialized = false
+    var accepted by mutableStateOf(prefs.getInt("terms", 0) == TERMS_VERSION)
+        private set
+    var downloadMode by mutableStateOf(if (prefs.contains("download")) prefs.getBoolean("download",false) else null)
+        private set
+    var playing by mutableStateOf(false)
+        private set
+
+    fun agree() {
+        prefs.edit().putInt("terms", TERMS_VERSION).apply()
+        accepted = true
+    }
 
     fun accept() { consent.complete(Unit) }
 
+    fun playEarly() {
+        if (progress?.ready == true && progress?.consent == false) playing = true
+    }
+
     fun start(url: String) {
-        if (started) return
-        started = true
-        viewModelScope.launch {
+        if (initialized || !accepted) return
+        downloadMode?.let { select(it,url) }
+    }
+
+    fun select(download: Boolean, url: String) {
+        if (!accepted) return
+        initialized = true
+        prefs.edit().putBoolean("download",download).apply()
+        downloadMode = download
+        val previous = job
+        previous?.cancel()
+        if (!download) {
+            local = null
+            progress = null
+            playing = true
+            return
+        }
+        progress = Progress()
+        job = viewModelScope.launch {
+            previous?.join()
+            consent = CompletableDeferred()
             try {
                 withContext(Dispatchers.IO) { sync(origin(url)) }
             } catch (e: CancellationException) {
@@ -124,13 +149,16 @@ internal class GameDelivery(private val app: Application) : AndroidViewModel(app
             } catch (_: Exception) {
                 // Leave the normal network WebView available on any sync failure.
             } finally {
-                progress = null
+                if (isActive) {
+                    progress = null
+                    playing = true
+                }
             }
         }
     }
 
     fun intercept(request: WebResourceRequest): WebResourceResponse? =
-        try { local?.intercept(request) } catch (_: Exception) { null }
+        try { if (downloadMode == true) local?.intercept(request) else null } catch (_: Exception) { null }
 
     private fun restricted(): Boolean {
         if (consent.isCompleted) return false
@@ -152,12 +180,16 @@ internal class GameDelivery(private val app: Application) : AndroidViewModel(app
         val store = PackStore(dir)
         val missing = index.packs.filterNot { ctx.ensureActive(); store.valid(it) }
         store.indexPrevious(missing.flatMap { it.files }.mapTo(hashSetOf()) { it.hash },index.packs)
+        ctx.ensureActive()
+        val assets = LocalAssets(server,index,store)
+        index.packs.forEach(assets::publish)
+        local = assets
         val plans = missing.map { store.plan(it) }
         var files = index.count - missing.sumOf { it.files.size }
         var total = plans.sumOf { it.remaining() }
         var done = 0L
         fun show(status: String = "Descărcăm datele jocului", ask: Boolean = false) {
-            progress = Progress(files,index.count,done,total,index.total,index.decoded,ask,status)
+            progress = Progress(files,index.count,done,total,index.total,index.decoded,ask,index.canPlay(store.verified),status)
         }
         try {
             packs@ for (initial in plans) {
@@ -178,6 +210,7 @@ internal class GameDelivery(private val app: Application) : AndroidViewModel(app
                     show()
                     try {
                         store.fill(plan, { from, until ->
+                            ctx.ensureActive()
                             if (restricted()) throw ConsentNeeded()
                             fetch(server+pack.path,from,until,pack.bytes)
                         }) { pos ->
@@ -190,7 +223,10 @@ internal class GameDelivery(private val app: Application) : AndroidViewModel(app
                                 if (pos < pack.bytes && restricted()) throw ConsentNeeded()
                             }
                         }
-                        if (store.commit(plan)) break
+                        if (store.commit(plan)) {
+                            assets.publish(pack)
+                            break
+                        }
                         if (++retries > 2) throw IllegalStateException("Pack mismatch")
                         // A different gzip representation can have the same decoded digest.
                         plan = store.plan(pack,false)
@@ -210,7 +246,7 @@ internal class GameDelivery(private val app: Application) : AndroidViewModel(app
             }
             store.prune(index)
         } finally {
-            local = LocalAssets(server,index,store)
+            if (!ctx.isActive) local = null
         }
     }
 }

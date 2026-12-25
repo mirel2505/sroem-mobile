@@ -100,7 +100,6 @@ class RealGameActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        requestNotificationPermissionIfNeeded()
 
         model = GameModel(
             appContext = applicationContext,
@@ -134,7 +133,13 @@ class RealGameActivity : ComponentActivity() {
         )
 
         setContent {
-            UpdatePrompt(updater, inPip)
+            if (delivery.accepted && delivery.downloadMode != null) {
+                androidx.compose.runtime.LaunchedEffect(Unit) {
+                    if (model.settings.keepAliveInBackground) KeepAliveService.start(this@RealGameActivity)
+                }
+                if (delivery.playing) androidx.compose.runtime.LaunchedEffect(Unit) { requestNotificationPermissionIfNeeded() }
+                UpdatePrompt(updater, inPip)
+            }
             GameDataGate(delivery, model.settings.activeUrl()) {
                 GameScreen(
                     model = model,
@@ -153,7 +158,7 @@ class RealGameActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         // Once per return to the app (e.g. after "Quit" in the notification), not per settings change.
-        if (model.settings.keepAliveInBackground) KeepAliveService.start(this)
+        if (delivery.accepted && delivery.downloadMode != null && model.settings.keepAliveInBackground) KeepAliveService.start(this)
         applySystemBars(model.settings)
     }
 
@@ -279,7 +284,7 @@ class RealGameActivity : ComponentActivity() {
         appliedSettings = settings
 
         if (prev == null || prev.keepAliveInBackground != settings.keepAliveInBackground) {
-            if (settings.keepAliveInBackground) KeepAliveService.start(this) else KeepAliveService.stop(this)
+            if (delivery.accepted && delivery.downloadMode != null && settings.keepAliveInBackground) KeepAliveService.start(this) else KeepAliveService.stop(this)
         }
 
         if (prev == null || prev.orientationMode != settings.orientationMode) {

@@ -681,7 +681,21 @@ private fun SystemPage(model: GameModel) {
 
     PageTitle("System", "OpenSRO Mobile $appVersion")
 
-    val updates = (androidx.activity.compose.LocalActivity.current as? com.opensro.mobile.RealGameActivity)?.updater
+    val activity = androidx.activity.compose.LocalActivity.current as? com.opensro.mobile.RealGameActivity
+    val delivery = activity?.delivery
+    if (delivery != null) {
+        val downloading = delivery.downloadMode == true
+        val progress = delivery.progress
+        if (downloading && progress != null) {
+            Text(if (progress.files > 0) "${progress.status} · ${progress.count} / ${progress.files} fișiere"
+                else progress.status, color = SroColors.TextPrimary)
+        }
+        FilledTonalButton(onClick = { delivery.select(!downloading, s.activeUrl()) }) {
+            Text(if (downloading) "Joacă direct" else "Descarcă jocul")
+        }
+    }
+
+    val updates = activity?.updater
     if (updates != null) {
         FilledTonalButton(onClick = { updates.check() }, enabled = !updates.busy) {
             Text("Verifică actualizări")
