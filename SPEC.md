@@ -69,7 +69,7 @@ Backup înainte de lucru: ramura `backup/v1.0.0` (starea exactă a versiunii 1.0
 - **Joc din local:** fișierele jocului se servesc din stocarea aplicației (interceptare în WebView). Comunicarea cu serverul (login, joc propriu-zis) rămâne online, neschimbată.
 - **Sincronizare la pornire:** înainte de joc, comparație manifest server vs local (hash/mărime): se descarcă doar fișierele schimbate sau lipsă. Așa modificările jocului de pe server (ex. limba) ajung automat pe telefon.
 - **Siguranță:** orice fișier local lipsă, corupt sau nesigur se ia de pe server — datele locale nu au voie să blocheze sau să strice jocul.
-- **Buton în setări (panou → pagina System):** arată spațiul ocupat de datele jocului și butonul „Șterge datele jocului și redescarcă tot" (cu dialog de confirmare) — șterge datele locale și pornește descărcarea completă de la zero.
+- **Fără buton de ștergere/redescărcare** (decizia lui Mirel, 25 dec): sincronizarea după amprentă face singură tot — fișierul schimbat sau corupt e prins și înlocuit automat, deci butonul e inutil. (Cine vrea spațiul înapoi poate șterge datele aplicației din setările Android.)
 - Neschimbate: auto-update-ul aplicației, brandingul, adresa implicită, deep link-ul, botul, controalele.
 
 ## Criterii de acceptare
