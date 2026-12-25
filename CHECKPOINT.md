@@ -1,3 +1,13 @@
+# SroEM Mobile 1.2.0 — main
+
+Published [v1.2.0](https://github.com/mirel2505/sroem-mobile/releases/tag/v1.2.0) at f5aa29874b5ac6c65bd175748432e0cce964e707 on 2026-12-25. [Build](https://github.com/mirel2505/sroem-mobile/actions/runs/51764337791) · [Defect and test report](https://github.com/mirel2505/sroem-mobile/issues/1#issuecomment-8062568896) · [Permanent download](https://github.com/mirel2505/sroem-mobile/releases/latest/download/SroEM-Mobile.apk)
+
+Fixed duplicate Range positioning in local WebView responses. Added versioned terms, direct/download selection in onboarding and System, metered consent and early play after the first three tiers. Verified packs become visible during transfer.
+
+Seven local JVM tests passed. Reproduced old bounds failure and verified corrected seeks against three actual textures. App tests, release assembly and signing passed. com.sroem.mobile 1.2.0 (8), same signing certificate. Both download URLs returned HTTP 200 and SHA-256 `b7a81a6af8e3acb6ac580679a01cb60c567ccdd99b4b015fb89da9299b6974d7`.
+
+Next: test onboarding, network handover, background progress during gameplay, Hotan and European loading on Xiaomi. Device testing pending. backup/v1.0.0 untouched.
+
 # SroEM Mobile 1.1.0 — main
 
 Published [v1.1.0](https://github.com/mirel2505/sroem-mobile/releases/tag/v1.1.0) at 5c19512cb568d6c4dba7efba037870b76e040d9e on 2026-12-25. [Build](https://github.com/mirel2505/sroem-mobile/actions/runs/51757457110) · [Implementation and test report](https://github.com/mirel2505/sroem-mobile/issues/1#issuecomment-8061453223) · [Permanent download](https://github.com/mirel2505/sroem-mobile/releases/latest/download/SroEM-Mobile.apk)
