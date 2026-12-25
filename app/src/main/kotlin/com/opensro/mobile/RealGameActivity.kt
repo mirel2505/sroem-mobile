@@ -133,12 +133,18 @@ class RealGameActivity : ComponentActivity() {
         )
 
         setContent {
+            UpdatePrompt(updater, inPip)
+            // Do not compose GameDataGate (including its startup LaunchedEffect)
+            // until the first release check has positively confirmed this APK.
+            if (!updater.startup.allowsGameData()) {
+                StartupCheck(updater) { finish() }
+                return@setContent
+            }
             if (delivery.accepted && delivery.downloadMode != null) {
                 androidx.compose.runtime.LaunchedEffect(Unit) {
                     if (model.settings.keepAliveInBackground) KeepAliveService.start(this@RealGameActivity)
                 }
                 if (delivery.playing) androidx.compose.runtime.LaunchedEffect(Unit) { requestNotificationPermissionIfNeeded() }
-                UpdatePrompt(updater, inPip)
             }
             GameDataGate(delivery, model.settings.activeUrl()) {
                 GameScreen(
@@ -158,7 +164,7 @@ class RealGameActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         // Once per return to the app (e.g. after "Quit" in the notification), not per settings change.
-        if (delivery.accepted && delivery.downloadMode != null && model.settings.keepAliveInBackground) KeepAliveService.start(this)
+        if (updater.startup.allowsGameData() && delivery.accepted && delivery.downloadMode != null && model.settings.keepAliveInBackground) KeepAliveService.start(this)
         applySystemBars(model.settings)
     }
 
@@ -284,7 +290,7 @@ class RealGameActivity : ComponentActivity() {
         appliedSettings = settings
 
         if (prev == null || prev.keepAliveInBackground != settings.keepAliveInBackground) {
-            if (delivery.accepted && delivery.downloadMode != null && settings.keepAliveInBackground) KeepAliveService.start(this) else KeepAliveService.stop(this)
+            if (updater.startup.allowsGameData() && delivery.accepted && delivery.downloadMode != null && settings.keepAliveInBackground) KeepAliveService.start(this) else KeepAliveService.stop(this)
         }
 
         if (prev == null || prev.orientationMode != settings.orientationMode) {

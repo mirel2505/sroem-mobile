@@ -690,14 +690,22 @@ private fun SystemPage(model: GameModel) {
             Text(if (progress.files > 0) "${progress.status} · ${progress.count} / ${progress.files} fișiere"
                 else progress.status, color = SroColors.TextPrimary)
         }
-        FilledTonalButton(onClick = { delivery.select(!downloading, s.activeUrl()) }) {
+        FilledTonalButton(
+            enabled = downloading || activity?.updater?.canSync == true,
+            onClick = {
+                if (downloading || activity?.updater?.canSync == true) delivery.select(!downloading, s.activeUrl())
+            }
+        ) {
             Text(if (downloading) "Joacă direct" else "Descarcă jocul")
         }
     }
 
     val updates = activity?.updater
     if (updates != null) {
-        FilledTonalButton(onClick = { updates.check() }, enabled = !updates.busy) {
+        FilledTonalButton(
+            onClick = { if (delivery?.progress == null) updates.check() },
+            enabled = !updates.busy && delivery?.progress == null
+        ) {
             Text("Verifică actualizări")
         }
     }

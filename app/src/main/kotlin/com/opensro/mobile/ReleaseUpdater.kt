@@ -7,7 +7,16 @@ import android.net.Uri
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.*
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.Surface
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import com.opensro.mobile.ui.OpenSroTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
@@ -39,6 +48,28 @@ internal fun newerVersion(tag: String, installed: String): String? {
     return version.takeIf { next[first] > current[first] }
 }
 
+// A missing/invalid response is not proof that the installed app is current.
+// Once a newer release was seen, only a new activity after installation can
+// confirm that version. Dismissal and installer callbacks cannot unlock data.
+internal sealed interface VersionStatus {
+    data object Checking : VersionStatus
+    data object Unverified : VersionStatus
+    data object Current : VersionStatus
+    data class Required(val version: String) : VersionStatus
+}
+
+internal fun verifyVersion(tag: String?, installed: String): VersionStatus {
+    if (tag == null) return VersionStatus.Unverified
+    val newer = newerVersion(tag, installed)
+    if (newer != null) return VersionStatus.Required(newer)
+    if (tag.removePrefix("v") == installed && installed.matches(Regex("[0-9]+[.][0-9]+[.][0-9]+"))) {
+        return VersionStatus.Current
+    }
+    return VersionStatus.Unverified
+}
+
+internal fun VersionStatus.allowsGameData() = this == VersionStatus.Current
+
 private fun <T> getRelease(url: String, read: (InputStream) -> T): T {
     val connection = URL(url).openConnection() as HttpsURLConnection
     try {
@@ -55,6 +86,10 @@ private fun <T> getRelease(url: String, read: (InputStream) -> T): T {
 
 // One instance per game activity, retained through configuration changes.
 internal class ReleaseUpdater(private val app: Application) : AndroidViewModel(app) {
+    var startup by mutableStateOf<VersionStatus>(VersionStatus.Checking)
+        private set
+    private var required: VersionStatus.Required? = null
+    val canSync get() = startup.allowsGameData() && !busy && required == null
     var busy by mutableStateOf(false)
         private set
     var offered by mutableStateOf<String?>(null)
@@ -66,17 +101,26 @@ internal class ReleaseUpdater(private val app: Application) : AndroidViewModel(a
 
     fun check() {
         if (busy || offered != null || ready != null) return
+        required?.let {
+            offered = it.version
+            return
+        }
+        val starting = startup != VersionStatus.Current
+        if (starting) startup = VersionStatus.Checking
         busy = true
         viewModelScope.launch {
-            offered = withContext(Dispatchers.IO) {
+            val result = withContext(Dispatchers.IO) {
                 runCatching {
                     val installed = app.packageManager.getPackageInfo(app.packageName, 0).versionName.orEmpty()
                     getRelease(API) { stream ->
                         val tag = JSONObject(stream.bufferedReader().readText()).getString("tag_name")
-                        newerVersion(tag, installed)
+                        verifyVersion(tag, installed)
                     }
-                }.getOrNull()
+                }.getOrDefault(VersionStatus.Unverified)
             }
+            required = result as? VersionStatus.Required
+            offered = required?.version
+            if (starting) startup = result
             busy = false
         }
     }
@@ -156,4 +200,37 @@ internal fun UpdatePrompt(updater: ReleaseUpdater, inPip: Boolean) {
         },
         dismissButton = { TextButton(onClick = updater::dismiss) { Text("Mai târziu") } },
     )
+}
+
+@Composable
+internal fun StartupCheck(updater: ReleaseUpdater, exit: () -> Unit) {
+    OpenSroTheme {
+        Surface(modifier = Modifier.fillMaxSize()) {
+            Column(
+                Modifier.safeDrawingPadding().padding(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically)
+            ) {
+                val waiting = updater.busy || updater.ready != null
+                val message = when {
+                    updater.startup == VersionStatus.Checking -> "Se verifică versiunea aplicației…"
+                    waiting -> "Se pregătește actualizarea aplicației…"
+                    updater.startup is VersionStatus.Required ->
+                        "Pentru a continua, instalați actualizarea SroEM Mobile și redeschideți aplicația."
+                    else -> "Nu am putut confirma versiunea aplicației. Verificați conexiunea și încercați din nou."
+                }
+                Text(message, textAlign = TextAlign.Center)
+                if (waiting) {
+                    LinearProgressIndicator()
+                } else if (updater.offered == null) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        TextButton(onClick = exit) { Text("Închide") }
+                        Button(onClick = updater::check) {
+                            Text(if (updater.startup is VersionStatus.Required) "Actualizează" else "Reîncearcă")
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
