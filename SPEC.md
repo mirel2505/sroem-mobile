@@ -62,6 +62,33 @@ Site-ul stă la `sroem.ro`, **jocul la `play.sroem.ro`** (decizia lui Mirel, 24 
 - Deep link-ul `sroem://play` NU se schimbă (ține de schemă, nu de domeniu).
 - Versiune: **1.0.0** (versionCode 6), aceeași cheie, ambele asseturi în Release (`SroEM-Mobile-v1.0.0.apk` + copia fixă `SroEM-Mobile.apk`).
 
+## v1.2.0 — flux de primă deschidere: prezentare, termeni, alegerea modului de joc
+
+(Cerut de Mirel, 25 dec, după proba v1.1.0.)
+
+Ordinea la prima deschidere (și până la acceptare):
+
+1. **Prezentare + Termeni și condiții** — un ecran scurt de prezentare a jocului, apoi Termenii și condițiile (textul de mai jos, maxim o pagină, derulabil), cu butoanele „Am citit și accept" / „Nu accept" (închide aplicația). Se arată o singură dată; se reafișează doar dacă se schimbă versiunea termenilor.
+2. **Alegerea modului de joc** — ecran cu explicații simple și două opțiuni:
+   - **„Joacă direct"** — joci imediat, fișierele se încarcă pe parcurs (ca acum); merge pe Wi-Fi și pe date mobile, dar pe conexiune slabă pot apărea întreruperi și încărcări lente.
+   - **„Descarcă jocul" (recomandat)** — o singură descărcare de ~1,9 GB (mărimea exactă din index), apoi jocul merge din telefon: fără căderi și întreruperi de la netul slab, pe date mobile circulă doar legătura cu serverul.
+3. **Reguli de descărcare:** pe Wi-Fi, după alegerea „Descarcă jocul", descărcarea pornește automat. Pe date mobile, pornește DOAR cu acordul explicit al utilizatorului, după un avertisment cu mărimea (1,9 GB) și recomandarea de a se conecta la Wi-Fi. Fără acord → rămâne „Joacă direct".
+4. **Buton „Joacă în timpul descărcării"** pe ecranul de descărcare: activ după descărcarea nivelurilor esențiale (interfață, luptă, sunete — primele tiers din lista de instalare); jocul pornește, descărcarea continuă în fundal. Integritatea nu e afectată: fișierele se verifică prin SHA-256 înainte de folosire, iar ce nu e încă descărcat se ia de pe server, o singură dată (plasa de siguranță din v1.1.0). Singurul efect posibil pe net slab: descărcarea durează mai mult, pentru că împarte viteza cu jocul.
+5. Alegerea se poate schimba oricând din panou, pagina System (buton „Descarcă jocul" pentru cine a ales „Joacă direct"). Aceeași regulă de acord pe date mobile se aplică și sincronizărilor ulterioare cu diferențe mari.
+
+### Termeni și condiții (textul din aplicație)
+
+**Termeni și condiții — SroEM**
+
+1. SroEM este un server privat și gratuit, întreținut din donații voluntare. Jocul și aplicația sunt oferite „ca atare", fără nicio garanție de funcționare continuă sau fără erori.
+2. Nu suntem responsabili pentru pierderi de orice fel: conturi, personaje, obiecte, progres, timp de joc, date sau daune rezultate din folosirea ori imposibilitatea folosirii jocului, inclusiv întreruperi, erori și opriri ale serverului.
+3. Contul tău e responsabilitatea ta. Păstrează-ți datele de acces; nu răspundem pentru conturile pierdute sau folosite de altcineva din neglijența ta.
+4. Sunt interzise trișarea, exploatarea erorilor și comportamentul care strică jocul celorlalți. Conturile care încalcă regulile pot fi suspendate sau șterse fără preaviz.
+5. Donațiile sunt voluntare, nerambursabile și nu oferă avantaje în joc.
+6. SroEM este un proiect neoficial, fără afiliere cu deținătorii drepturilor asupra Silkroad Online. Motorul de joc este OpenSRO, software open-source sub licența AGPL.
+7. Aplicația nu colectează date personale în afara celor necesare funcționării contului de joc.
+8. Termenii se pot modifica oricând; folosirea în continuare a jocului înseamnă acceptarea lor.
+
 ## v1.1.0 — datele jocului descărcate o singură dată, local
 Motiv: pe date mobile jocul merge greu pentru că WebView-ul descarcă fișierele jocului întruna. Modelul e cel al launcherului PC (același server, același set de fișiere): descărcare completă o dată, apoi doar diferențele.
 Backup înainte de lucru: ramura `backup/v1.0.0` (starea exactă a versiunii 1.0.0) — nu se umblă la ea.
