@@ -1,3 +1,13 @@
+# SroEM Mobile 1.3.0 — main
+
+Published [v1.3.0](https://github.com/mirel2505/sroem-mobile/releases/tag/v1.3.0) at 52dc3f07c41f90dfb9a1e56b2b98e4415e57eb86 on 2026-12-25. [Build](https://github.com/mirel2505/sroem-mobile/actions/runs/51783784968) · [Issue #1](https://github.com/mirel2505/sroem-mobile/issues/1#issuecomment-8065944470) · [Permanent download](https://github.com/mirel2505/sroem-mobile/releases/latest/download/SroEM-Mobile.apk)
+
+Startup checks the installed version before composing GameDataGate. Only a confirmed current release unlocks the game. Unverified checks can be retried. Dismissing an upgrade does not start synchronization. System actions guard against overlapping transfers.
+
+Passed app JVM tests including four new version and startup checks, release build and signing. com.sroem.mobile 1.3.0 (9), same signing certificate. HTTP 200 from both APK URLs, identical SHA-256 `ca485971c4709fe38596efaa34a520adbcf4cd043416f59ef441c000be4b2822`.
+
+Pending on Xiaomi: test unavailable network, retry, postponed installation and a newer release with missing game data. backup/v1.0.0 untouched.
+
 # SroEM Mobile 1.2.0 — main
 
 Published [v1.2.0](https://github.com/mirel2505/sroem-mobile/releases/tag/v1.2.0) at f5aa29874b5ac6c65bd175748432e0cce964e707 on 2026-12-25. [Build](https://github.com/mirel2505/sroem-mobile/actions/runs/51764337791) · [Defect and test report](https://github.com/mirel2505/sroem-mobile/issues/1#issuecomment-8062568896) · [Permanent download](https://github.com/mirel2505/sroem-mobile/releases/latest/download/SroEM-Mobile.apk)
