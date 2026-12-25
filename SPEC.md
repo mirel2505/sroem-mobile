@@ -76,18 +76,33 @@ Ordinea la prima deschidere (și până la acceptare):
 4. **Buton „Joacă în timpul descărcării"** pe ecranul de descărcare: activ după descărcarea nivelurilor esențiale (interfață, luptă, sunete — primele tiers din lista de instalare); jocul pornește, descărcarea continuă în fundal. Integritatea nu e afectată: fișierele se verifică prin SHA-256 înainte de folosire, iar ce nu e încă descărcat se ia de pe server, o singură dată (plasa de siguranță din v1.1.0). Singurul efect posibil pe net slab: descărcarea durează mai mult, pentru că împarte viteza cu jocul.
 5. Alegerea se poate schimba oricând din panou, pagina System (buton „Descarcă jocul" pentru cine a ales „Joacă direct"). Aceeași regulă de acord pe date mobile se aplică și sincronizărilor ulterioare cu diferențe mari.
 
-### Termeni și condiții (textul din aplicație)
+### Termeni și condiții (textul din aplicație, verbatim)
 
 **Termeni și condiții — SroEM**
 
-1. SroEM este un server privat și gratuit, întreținut din donații voluntare. Jocul și aplicația sunt oferite „ca atare", fără nicio garanție de funcționare continuă sau fără erori.
-2. Nu suntem responsabili pentru pierderi de orice fel: conturi, personaje, obiecte, progres, timp de joc, date sau daune rezultate din folosirea ori imposibilitatea folosirii jocului, inclusiv întreruperi, erori și opriri ale serverului.
-3. Contul tău e responsabilitatea ta. Păstrează-ți datele de acces; nu răspundem pentru conturile pierdute sau folosite de altcineva din neglijența ta.
-4. Sunt interzise trișarea, exploatarea erorilor și comportamentul care strică jocul celorlalți. Conturile care încalcă regulile pot fi suspendate sau șterse fără preaviz.
-5. Donațiile sunt voluntare, nerambursabile și nu oferă avantaje în joc.
-6. SroEM este un proiect neoficial, fără afiliere cu deținătorii drepturilor asupra Silkroad Online. Motorul de joc este OpenSRO, software open-source sub licența AGPL.
-7. Aplicația nu colectează date personale în afara celor necesare funcționării contului de joc.
-8. Termenii se pot modifica oricând; folosirea în continuare a jocului înseamnă acceptarea lor.
+Prin instalarea și utilizarea aplicației SroEM Mobile, acceptați următorii termeni:
+
+1. **Natura serviciului.** SroEM este un server de joc privat, oferit gratuit și întreținut din donații voluntare. Aplicația și jocul sunt furnizate „ca atare", fără garanții de niciun fel privind disponibilitatea, continuitatea sau funcționarea fără erori.
+2. **Limitarea răspunderii.** Nu ne asumăm răspunderea pentru nicio pierdere sau prejudiciu rezultat din utilizarea sau din imposibilitatea utilizării jocului, inclusiv pierderea contului, a personajelor, a obiectelor virtuale sau a progresului, indiferent de cauză: întreruperi, erori tehnice, opriri ale serverului ori alte situații similare.
+3. **Contul de utilizator.** Sunteți responsabil pentru păstrarea confidențialității datelor de acces. Nu răspundem pentru accesarea contului de către terți ca urmare a neglijenței dumneavoastră.
+4. **Reguli de conduită.** Sunt interzise utilizarea programelor sau a metodelor de trișare, exploatarea erorilor jocului și orice comportament care afectează experiența celorlalți jucători. Încălcarea regulilor poate duce la suspendarea sau la ștergerea contului, fără notificare prealabilă.
+5. **Donații.** Donațiile sunt voluntare și nerambursabile. Acestea nu conferă avantaje în joc și nu garantează continuitatea serviciului.
+6. **Drepturi de proprietate intelectuală.** SroEM este un proiect neoficial, fără afiliere cu deținătorii drepturilor asupra jocului Silkroad Online. Motorul jocului este OpenSRO, software liber publicat sub licența AGPL.
+7. **Date cu caracter personal.** Aplicația nu colectează date cu caracter personal în afara celor strict necesare pentru funcționarea contului de joc.
+8. **Modificarea termenilor.** Ne rezervăm dreptul de a modifica acești termeni în orice moment. Continuarea utilizării aplicației după modificare constituie acceptarea noilor termeni.
+
+### Textele ecranelor din flux (verbatim, română corectă și profesională)
+
+- **Prezentare:** „Bine ai venit pe SroEM! Un server clasic de Silkroad Online (Cap 90), tradus în română și deschis tuturor. Călătorește pe Drumul Mătăsii, negustorește și luptă alături de jucători din toată țara."
+- **Titlul alegerii:** „Cum doriți să jucați?"
+- **Opțiunea A:** „Joacă direct" — „Intrați imediat în joc. Fișierele se descarcă pe parcurs, în timpul jocului; pe o conexiune slabă pot apărea pauze și întreruperi."
+- **Opțiunea B:** „Descarcă jocul (recomandat)" — „Descărcați o singură dată aproximativ 1,9 GB, iar jocul rulează apoi din memoria telefonului: fără întreruperi cauzate de conexiunea slabă și fără consum suplimentar de date."
+- **Avertisment date mobile:** „Sunteți pe date mobile. Descărcarea are aproximativ 1,9 GB și poate consuma semnificativ din traficul inclus în abonament. Vă recomandăm conectarea la o rețea Wi-Fi." Butoane: „Descarcă acum" / „Mai târziu".
+- **Buton în timpul descărcării:** „Joacă în timpul descărcării".
+
+### Calitate vizuală (cerința lui Mirel)
+
+Ecranele noi se construiesc îngrijit, în stilul aplicației (culori, font, butoane): aliniere, spații și ierarhie vizuală corecte, fără elemente aruncate la întâmplare. Toate textele vizibile sunt în română corectă gramatical și formulată profesional — textele de mai sus se folosesc verbatim.
 
 ## v1.1.0 — datele jocului descărcate o singură dată, local
 Motiv: pe date mobile jocul merge greu pentru că WebView-ul descarcă fișierele jocului întruna. Modelul e cel al launcherului PC (același server, același set de fișiere): descărcare completă o dată, apoi doar diferențele.
