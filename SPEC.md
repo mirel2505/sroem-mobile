@@ -62,6 +62,15 @@ Site-ul stă la `sroem.ro`, **jocul la `play.sroem.ro`** (decizia lui Mirel, 24 
 - Deep link-ul `sroem://play` NU se schimbă (ține de schemă, nu de domeniu).
 - Versiune: **1.0.0** (versionCode 6), aceeași cheie, ambele asseturi în Release (`SroEM-Mobile-v1.0.0.apk` + copia fixă `SroEM-Mobile.apk`).
 
+## Automatizare upstream (construită 25 dec 2026)
+
+Veghea `opensro-mobile-upstream-watch` (zilnică) nu mai anunță doar în chat. La o versiune nouă upstream, fluxul automat este:
+1. Comparare în trei: diferența upstream între tagul integrat și cel nou, fișierele schimbate, suprapunerile cu lista noastră de modificări semnalate ca posibile conflicte, textele vizibile noi extrase separat pentru tradus.
+2. Se propune următoarea versiune SroEM (minor +1, versionCode +1).
+3. Se compune promptul complet pentru GPT (noutăți, fișiere, conflicte, texte de tradus, regulile fixe ale proiectului).
+4. **Email pe sroem.ro@hotmail.com** cu rezumatul + promptul, prin Resend (expeditor noreply@sroem.ro, prin VPS, ca la server). La eșecul trimiterii, promptul complet se postează în chatul 7-SroEM Mobile și se spune clar că emailul nu a plecat.
+5. Anunț scurt și în chat. Programul NU construiește și NU publică — GPT rămâne constructorul (decizia lui Mirel, 25 dec).
+
 ## v1.3.0 — ordinea la pornire: întâi versiunea aplicației, apoi datele jocului
 
 (Cerut de Mirel, 25 dec, din proba v1.2.0.)
