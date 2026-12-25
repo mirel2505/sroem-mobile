@@ -66,6 +66,10 @@ Site-ul stă la `sroem.ro`, **jocul la `play.sroem.ro`** (decizia lui Mirel, 24 
 
 (Cerut de Mirel, 25 dec, după proba v1.1.0.)
 
+### Reparație obligatorie în aceeași versiune (bug din proba v1.1.0 pe telefon)
+
+Verificarea datelor trece, jocul începe încărcarea și se blochează la ecranul de loading cu Hotan: `UI image unavailable; retrying: /assets/images/Media_extracted/interface/loading/loading_hotan.texture: Error: TypeError: Failed to fetch` — rămâne pe retrying la nesfârșit. Circumstanțe: descărcarea inițială era încă în curs (~413/1904 MB), jocul pornit în fundal. Observat o dată și la textura europeană de loading, plus un episod „Connection interrupted - retrying". Cauza probabilă: pentru fișierele încă nedescărcate, servirea locală nu lasă cererea să treacă pe rețea, ci o întoarce ca eroare. **Regula de reparat: orice fișier care nu e prezent local TREBUIE preluat transparent de pe server; interceptarea nu are voie să producă niciodată un fetch eșuat.** Se găsește cauza reală în cod, nu se ghicește.
+
 Ordinea la prima deschidere (și până la acceptare):
 
 1. **Prezentare + Termeni și condiții** — un ecran scurt de prezentare a jocului, apoi Termenii și condițiile (textul de mai jos, maxim o pagină, derulabil), cu butoanele „Am citit și accept" / „Nu accept" (închide aplicația). Se arată o singură dată; se reafișează doar dacă se schimbă versiunea termenilor.
