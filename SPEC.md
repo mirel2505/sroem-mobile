@@ -62,6 +62,16 @@ Site-ul stă la `sroem.ro`, **jocul la `play.sroem.ro`** (decizia lui Mirel, 24 
 - Deep link-ul `sroem://play` NU se schimbă (ține de schemă, nu de domeniu).
 - Versiune: **1.0.0** (versionCode 6), aceeași cheie, ambele asseturi în Release (`SroEM-Mobile-v1.0.0.apk` + copia fixă `SroEM-Mobile.apk`).
 
+## v1.1.0 — datele jocului descărcate o singură dată, local
+Motiv: pe date mobile jocul merge greu pentru că WebView-ul descarcă fișierele jocului întruna. Modelul e cel al launcherului PC (același server, același set de fișiere): descărcare completă o dată, apoi doar diferențele.
+Backup înainte de lucru: ramura `backup/v1.0.0` (starea exactă a versiunii 1.0.0) — nu se umblă la ea.
+- **Descărcare inițială:** la prima pornire fără date locale, aplicația descarcă întregul set de fișiere al jocului de la serverul configurat (implicit `https://play.sroem.ro`), folosind lista/manifestul de fișiere al serverului (același mecanism ca launcherul PC). Ecran cu progres (număr fișiere + MB), reluare automată la întreruperi. Dacă telefonul e pe date mobile, se arată mărimea totală și descărcarea pornește doar la apăsarea utilizatorului.
+- **Joc din local:** fișierele jocului se servesc din stocarea aplicației (interceptare în WebView). Comunicarea cu serverul (login, joc propriu-zis) rămâne online, neschimbată.
+- **Sincronizare la pornire:** înainte de joc, comparație manifest server vs local (hash/mărime): se descarcă doar fișierele schimbate sau lipsă. Așa modificările jocului de pe server (ex. limba) ajung automat pe telefon.
+- **Siguranță:** orice fișier local lipsă, corupt sau nesigur se ia de pe server — datele locale nu au voie să blocheze sau să strice jocul.
+- **Buton în setări (panou → pagina System):** arată spațiul ocupat de datele jocului și butonul „Șterge datele jocului și redescarcă tot" (cu dialog de confirmare) — șterge datele locale și pornește descărcarea completă de la zero.
+- Neschimbate: auto-update-ul aplicației, brandingul, adresa implicită, deep link-ul, botul, controalele.
+
 ## Criterii de acceptare
 - APK-ul se instalează pe Xiaomi 14T Pro, alături de aplicația originală.
 - La prima pornire se deschide direct serverul SroEM (nu opensro.online).
