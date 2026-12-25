@@ -303,6 +303,7 @@ fun PlatformGameWebView(
     modifier: Modifier = Modifier,
     onPageStarted: (String?) -> Unit = {},
 ) {
+    val delivery = (androidx.activity.compose.LocalActivity.current as? com.opensro.mobile.RealGameActivity)?.delivery
     val latestConfiguredUrl by rememberUpdatedState(configuredUrl)
     val latestOnUrlChanged by rememberUpdatedState(onUrlChanged)
     val latestOnLoadingChanged by rememberUpdatedState(onLoadingChanged)
@@ -362,7 +363,7 @@ fun PlatformGameWebView(
                 webViewClient = object : WebViewClient() {
                     override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
                         val path = request.url?.path.orEmpty()
-                        if (!path.startsWith(SroInputBridge.VIRTUAL_NAVDATA_PREFIX)) return null
+                        if (!path.startsWith(SroInputBridge.VIRTUAL_NAVDATA_PREFIX)) return delivery?.intercept(request)
                         val fileName = SroInputBridge.sanitizeNavdataFilename(path)
                         val stream = fileName?.let {
                             runCatching { view.context.applicationContext.assets.open("worlddata/nav/$it") }.getOrNull()

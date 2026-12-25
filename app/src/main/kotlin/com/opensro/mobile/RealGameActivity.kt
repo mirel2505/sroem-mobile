@@ -33,6 +33,8 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import com.opensro.mobile.delivery.GameDataGate
+import com.opensro.mobile.delivery.GameDelivery
 import com.opensro.mobile.input.SroInputBridge
 import com.opensro.mobile.input.SroKeys
 import com.opensro.mobile.model.AppSettings
@@ -55,6 +57,7 @@ import java.io.InputStream
  * injected and a native control panel.
  */
 class RealGameActivity : ComponentActivity() {
+    internal val delivery by lazy { androidx.lifecycle.ViewModelProvider(this)[GameDelivery::class.java] }
     internal val updater by lazy { androidx.lifecycle.ViewModelProvider(this)[ReleaseUpdater::class.java] }
     private lateinit var model: GameModel
     private var controller: GameWebViewActions? = null
@@ -132,14 +135,16 @@ class RealGameActivity : ComponentActivity() {
 
         setContent {
             UpdatePrompt(updater, inPip)
-            GameScreen(
-                model = model,
-                host = host,
-                inPictureInPicture = inPip,
-                panelToggleRequests = panelToggleRequests,
-                registerBackHandler = { backHandler = it },
-                onControllerChanged = { controller = it },
-            )
+            GameDataGate(delivery, model.settings.activeUrl()) {
+                GameScreen(
+                    model = model,
+                    host = host,
+                    inPictureInPicture = inPip,
+                    panelToggleRequests = panelToggleRequests,
+                    registerBackHandler = { backHandler = it },
+                    onControllerChanged = { controller = it },
+                )
+            }
         }
 
         GameSession.addListener(telemetryListener)
