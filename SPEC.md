@@ -62,6 +62,14 @@ Site-ul stă la `sroem.ro`, **jocul la `play.sroem.ro`** (decizia lui Mirel, 24 
 - Deep link-ul `sroem://play` NU se schimbă (ține de schemă, nu de domeniu).
 - Versiune: **1.0.0** (versionCode 6), aceeași cheie, ambele asseturi în Release (`SroEM-Mobile-v1.0.0.apk` + copia fixă `SroEM-Mobile.apk`).
 
+## v1.3.0 — ordinea la pornire: întâi versiunea aplicației, apoi datele jocului
+
+(Cerut de Mirel, 25 dec, din proba v1.2.0.)
+
+Problemă: când e disponibilă o versiune nouă a aplicației ȘI datele jocului nu sunt descărcate, cele două procese rulează unele peste altele (actualizarea aplicației și descărcarea datelor se suprapun și se încurcă).
+
+Regulă: la pornire, aplicația verifică ÎNTÂI propria versiune. Dacă există o versiune nouă, fluxul de actualizare a aplicației se termină primul; descărcarea/sincronizarea datelor jocului NU pornește până nu e confirmat că aplicația instalată e ultima versiune.
+
 ## v1.2.0 — flux de primă deschidere: prezentare, termeni, alegerea modului de joc
 
 (Cerut de Mirel, 25 dec, după proba v1.1.0.)
