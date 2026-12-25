@@ -175,7 +175,7 @@ internal fun webViewBody(stream: InputStream, span: LongRange): InputStream =
 
 internal class VerifiedArchive(private val file: File, private val bytes: Long) {
     private val stamp = file.lastModified()
-    fun open(): InputStream? {
+    fun open(): FileInputStream? {
         if (!file.isFile || file.length() != bytes || file.lastModified() != stamp) return null
         return try {
             file.inputStream().also {
